@@ -33,6 +33,20 @@ gtag('config', 'AW-18326006064', {'linker': {'domains': ['miescuelavirtual.com.m
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Escuela Virtual — Tu Propio Negocio Educativo en Línea por $10,000</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+/* ===== CATÁLOGO: qué tipo de escuela viene incluido en los $10,000 y qué es complemento =====
+   Cambia aquí la etiqueta de cada tipo (una línea por tipo). Valores: 'INCLUIDO' o 'COMPLEMENTO'.
+   Se usa en las tarjetas de "¿Qué tipo de escuela quieres tener?" y en la pregunta frecuente
+   "¿Qué incluyen los $10,000 y qué son los complementos?". */
+var TIPOS_INCLUIDOS = {
+  adultos:       'INCLUIDO',     // Educación para adultos (primaria, secundaria y prepa)
+  licenciaturas: 'COMPLEMENTO',  // Licenciaturas Ejecutivas
+  diplomados:    'COMPLEMENTO',  // Diplomados
+  ingreso:       'COMPLEMENTO',  // Cursos de ingreso
+  tecnologica:   'COMPLEMENTO',  // Escuela Tecnológica
+  ingles:        'COMPLEMENTO'   // Escuela de Inglés
+};
+</script>
 <style>
 :root{
   --naranja:#FF6B00;--naranja2:#FF8C00;--naranja-soft:#FFA040;--naranja-glow:rgba(255,107,0,.45);
@@ -430,6 +444,96 @@ footer strong{color:var(--naranja);font-weight:700}
 .eco-list span{color:var(--naranja);font-weight:800;flex-shrink:0}
 .eco-card .btn-s{margin-top:auto;align-self:flex-start}
 @media(max-width:768px){.eco-card{padding:26px 20px}.eco-card .btn-s{width:100%;justify-content:center}}
+
+/* ════════════════════════════════════════════════════════════
+   CATÁLOGO DIC-2026 — tipos de escuela, catálogo, números claros
+   (solo componentes nuevos; reusa tokens y patrones de arriba)
+   ════════════════════════════════════════════════════════════ */
+.hero p.sub-cat{color:var(--blanco);font-weight:500;margin-bottom:14px}
+
+/* Tag de estado (INCLUIDO / COMPLEMENTO / PRÓXIMAMENTE / NUEVO) */
+.ttag{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:5px 11px;border-radius:100px;border:1px solid var(--line-4);background:rgba(255,107,0,.10);color:var(--naranja);white-space:nowrap;line-height:1.2}
+.ttag.inc{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.32);color:var(--green-soft)}
+.ttag.prox{background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--gt2)}
+
+/* ¿Qué tipo de escuela quieres tener? */
+.tipos{padding:90px 5%;background:var(--negro2);text-align:center;position:relative;overflow:hidden}
+.tipos h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;margin-bottom:12px;text-wrap:balance}
+.tipos h2 span{color:var(--naranja)}
+.tipos .intro{color:var(--txt-1);font-size:.97rem;line-height:1.7;max-width:620px;margin:0 auto 46px;text-wrap:pretty}
+.tipos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.tipo{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;background:linear-gradient(180deg,var(--negro3),var(--negro2));border:1px solid var(--line-1);border-radius:14px;padding:24px 22px;transition:transform .35s var(--ease-out),border-color .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.tipo:hover{transform:translateY(-3px);border-color:var(--line-3);box-shadow:var(--shadow-md)}
+.tipo .em{font-size:1.9rem;line-height:1}
+.tipo h3{font-size:1rem;font-weight:700;color:var(--blanco);line-height:1.3}
+.tipo p{font-size:.85rem;color:var(--gt2);line-height:1.6}
+.tipo.combo{background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(255,107,0,.04));border:2px dashed rgba(255,107,0,.4)}
+.tipo.combo h3{color:var(--naranja)}
+.tipos-nota{color:var(--gt2);font-size:.85rem;line-height:1.6;max-width:620px;margin:28px auto 0}
+
+/* El catálogo completo (pestañas) */
+.cat{padding:90px 5%;max-width:1100px;margin:0 auto}
+.cat-h{text-align:center;margin-bottom:34px}
+.cat-h h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;text-wrap:balance}
+.cat-h h2 span{color:var(--naranja)}
+.cat-h p{color:var(--gt);font-size:.95rem;max-width:620px;margin:14px auto 0;line-height:1.7}
+.cat-h p a{color:var(--naranja);font-weight:600}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.cat-tab{font-family:inherit;font-size:.84rem;font-weight:700;color:var(--txt-1);background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:100px;padding:10px 18px;cursor:pointer;transition:border-color .25s var(--ease-out),color .25s var(--ease-out),background .25s var(--ease-out);touch-action:manipulation}
+.cat-tab:hover{border-color:var(--naranja);color:var(--naranja)}
+.cat-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--naranja) 0%,#E85F00 100%);border-color:var(--naranja);color:var(--negro)}
+.cat-panel{background:linear-gradient(180deg,var(--negro3),var(--negro2));border:1px solid var(--line-3);border-radius:18px;padding:32px 30px;text-align:left}
+.cat-js .cat-panel[hidden]{display:none}
+.cat-panel + .cat-panel{margin-top:16px}
+.cat-js .cat-panel + .cat-panel{margin-top:0}
+.cat-panel h3{font-size:1.15rem;font-weight:800;color:var(--blanco);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cat-meta{color:var(--naranja);font-size:.86rem;font-weight:600;margin-bottom:20px}
+.cat-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cat-box{background:rgba(255,255,255,.025);border:1px solid var(--line-1);border-radius:12px;padding:18px 18px}
+.cat-box h4{font-size:.95rem;font-weight:700;color:var(--blanco);margin-bottom:4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cat-box .sm{font-size:.8rem;color:var(--naranja);font-weight:600;margin-bottom:8px}
+.cat-box p,.cat-box li{font-size:.84rem;color:var(--gt2);line-height:1.6}
+.cat-box ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.cat-box li::before{content:'·';color:var(--naranja);font-weight:800;margin-right:7px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chips span{background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.22);border-radius:20px;padding:6px 13px;font-size:.8rem;color:var(--txt-1);line-height:1.35}
+.cat-sub{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gt2);margin:24px 0 12px}
+.cat-aviso{margin-top:22px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line-1);font-size:.8rem;color:var(--gt2);line-height:1.6}
+.cat-aviso strong{color:var(--txt-1)}
+
+/* Cursos de ingreso: lecciones por curso */
+.lec{display:inline-block;margin-top:10px;font-size:.74rem;font-weight:700;color:var(--naranja);background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.22);border-radius:20px;padding:3px 10px}
+
+/* Números claros */
+.nums{padding:80px 5%;max-width:900px;margin:0 auto;text-align:center}
+.nums h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin-bottom:10px}
+.nums h2 span{color:var(--naranja)}
+.nums .intro{color:var(--gt2);font-size:.93rem;margin-bottom:34px}
+.nums table{min-width:0}
+.nums td{text-align:center;font-variant-numeric:tabular-nums}
+.nums td:first-child{text-align:left}
+.nums td.tot{color:var(--green-soft);font-weight:700}
+.nums th{color:var(--gt2)}
+.nums-line{margin:26px auto 0;max-width:640px;background:linear-gradient(135deg,rgba(255,107,0,.1),rgba(255,107,0,.03));border:1px solid var(--line-3);border-radius:14px;padding:18px 22px;font-size:.95rem;color:var(--txt-1);line-height:1.65}
+.nums-line strong{color:var(--naranja)}
+.nums-aviso{color:var(--gt);font-size:.74rem;max-width:640px;margin:16px auto 0;line-height:1.6}
+@media(max-width:600px){
+  .tipos{padding:64px 4%}
+  .tipos-grid{grid-template-columns:1fr}
+  .cat{padding:64px 4%}
+  .cat-panel{padding:24px 18px}
+  .cat-tab{font-size:.8rem;padding:9px 14px}
+  .nums{padding:64px 4%}
+  .nums table,.nums thead,.nums tbody,.nums tr,.nums td{display:block;width:100%}
+  .nums thead{display:none}
+  .nums table{border-spacing:0}
+  .nums tr{margin-bottom:10px;border:1px solid var(--line-1);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,var(--negro3),var(--negro2))}
+  .nums td,.nums td:first-child,.nums td:last-child{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;border-radius:0;background:transparent;padding:9px 14px;font-size:.84rem}
+  .nums td::before{content:attr(data-l);color:var(--gt);font-weight:500;text-align:left}
+  .nums td:first-child{font-size:.92rem;color:var(--blanco);border-bottom:1px solid var(--line-1)}
+  .nums td:first-child::before{content:none}
+  .nums tbody tr:hover td{background:transparent}
+}
 </style>
 </head>
 <body>
@@ -448,6 +552,7 @@ footer strong{color:var(--naranja);font-weight:700}
   <div class="hero-badge">🎓 Un modelo de negocio educativo probado en México</div>
   <img src="data:image/png;base64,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Mfn+hRFLuXTH5/oURAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBbVoC8Ptd4p6hpP2N4JHaOsecLVV3UUpima4HrWFzRjWpShL6nTZ3EretGpF7UyyGtbRFfKGkracCQjG6R9013R8vrUTXdXFpzRMdtgcGvkZzQx2dLj5/pULZprC2nT7aS5VsUElOcMMhxvNPH5OPyLRtrWpY7td3tppd+nhHNxkdBHWfOV+eWOj7id3G1qJ6kG38H6jpHSlrTspXdJrtKiS8V9zTI4XXS6iASBu8ekrIVunaOgm3a68wMGM7rBvO/jzLX2SPZIJGOLXDoIKSyPleXyOLnHrJX6DKlUbWrLC5H5hGvSUW5wzLP3f4NmpJdPU1OeagqawgnjId0H1epQjqKWIbtBQ0lIO1rMu9P+SgUksbactc4A5PBQlPdYPiy+b/qI75UXBiPJfneZaG63GpnImrJSC08Ad0egKBXeEu83qSie1kxLiAML5Vua6dzmnI4cVtGEYrEVg55zlN5k8nUp8D21EBjf7odP7VAXOGQxyB48/kVipxkYWPLXdIXxSq0xSND2PBcOrxKKgCnT+AD4rVBUyWSM0YYHAuwOCAhoiIDuoXbtQM9YwudwYRLv44OHyqMDg5CmxVMcjNybAPXnoKAhL6xpe8Mb0lTDT0x4iTA8TguQdTU4O6QT4jklAfK8hsDWDrPqUFc55XSv3j5h2L5EGmRoccNzxQE2P7BR733RGfOo/dc34voXOula8NYxwI6ThRUB391zfi+hdtLUvfKGPxg9GAoa+tJa4OHSDlAd1czcmyOh3FdcHv7PjBSat8UsILXDeHHCiwkCZhJwA4ICTcumPz/QoiyErqaXG+8HHRxXDcou0f2igISKbuUXaP7RUN2N446M8EB8REQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBB0oiAnUrnBvBx9K6Koku4klEXNDjOup/zOhERdJyBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH/9k=" alt="Mi Escuela Virtual" style="width:min(520px,88vw);margin:28px auto 8px;display:block;object-fit:contain;">
   <h1>Tu Propia <span class="n">Escuela Virtual</span><br>Un Negocio Educativo Real,<br>Desde Casa</h1>
+  <p class="sub sub-cat">Primaria, secundaria y prepa para adultos, licenciaturas, diplomados, cursos de ingreso, tecnología e inglés. Todo con tu marca, en una sola plataforma.</p>
   <p class="sub">Sin local, sin maestros fijos, sin grandes inversiones. Con validez oficial en México y EE.UU. y todo listo para operar desde el día uno — llegando a todo México desde tu casa.</p>
   <div class="hero-btns">
     
@@ -543,6 +648,23 @@ footer strong{color:var(--naranja);font-weight:700}
     </div>
 
   </div>
+</section>
+
+<!-- TIPOS DE ESCUELA (catálogo dic-2026). Las etiquetas salen de TIPOS_INCLUIDOS (inicio del archivo). -->
+<section class="tipos reveal" id="tipos-escuela">
+  <div class="sl" style="justify-content:center">Tú Eliges</div>
+  <h2>¿Qué Tipo de Escuela <span>Quieres Tener?</span></h2>
+  <p class="intro">No solo abres una prepa en línea. Empieza con un tipo y suma otros cuando quieras.</p>
+  <div class="tipos-grid">
+    <div class="tipo"><span class="ttag" data-tipo="adultos">INCLUIDO</span><div class="em">🎓</div><h3>Educación para adultos</h3><p>Primaria, Secundaria y Preparatoria en 3, 6 o 9 meses, con opción de certificación.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="licenciaturas">COMPLEMENTO</span><div class="em">🏛️</div><h3>Licenciaturas Ejecutivas</h3><p>14 carreras en 6, 12 o 18 meses para adultos que trabajan.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="diplomados">COMPLEMENTO</span><div class="em">📜</div><h3>Diplomados</h3><p>22 diplomados de belleza, salud, negocios, educación y tecnología.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="ingreso">COMPLEMENTO</span><div class="em">📝</div><h3>Cursos de ingreso</h3><p>7 cursos para pasar el examen: EXANI-II, UNAM, IPN, PAA, prepa y más.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="tecnologica">COMPLEMENTO</span><div class="em">💻</div><h3>Escuela Tecnológica</h3><p>Excel, Word, inteligencia artificial y programación para niños.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="ingles">COMPLEMENTO</span><div class="em">🇬🇧</div><h3>Escuela de Inglés</h3><p>Inglés para adultos y niños, niveles A1, A2 y B1, con examen de nivel.</p></div>
+    <div class="tipo combo"><div class="em">➕</div><h3>¡Combínalas!</h3><p>Una escuela puede tener varios tipos a la vez. Tú decides qué vender.</p></div>
+  </div>
+  <p class="tipos-nota">Los complementos se agregan con su propio costo. Tu asesor te dice qué incluye tu paquete.</p>
 </section>
 
 
@@ -715,84 +837,194 @@ footer strong{color:var(--naranja);font-weight:700}
 </section>
 
 
-<!-- ESCALA TU ESCUELA -->
-<section class="escala reveal" style="padding:90px 5%;max-width:1100px;margin:0 auto;">
-  <div style="text-align:center;margin-bottom:55px">
-    <div class="sl">Plataforma Abierta y Flexible</div>
-    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1">Escala Tu Escuela —<br><span style="color:var(--naranja)">Tú Decides Qué Enseñar</span></h2>
-    <p style="color:var(--gt);font-size:.97rem;max-width:620px;margin:16px auto 0;line-height:1.75">Secundaria y prepa son la base — pero tu escuela no tiene límite. Agrega los cursos que quieras y multiplica tus fuentes de ingreso.</p>
+<!-- EL CATÁLOGO COMPLETO (catálogo dic-2026; reemplaza "Escala Tu Escuela") -->
+<section class="cat reveal" id="catalogo">
+  <div class="cat-h">
+    <div class="sl" style="justify-content:center">Catálogo 2026</div>
+    <h2>El Catálogo <span>Completo</span></h2>
+    <p>Todo lo que tu escuela puede vender, por tipo. Los cursos de ingreso tienen su propia sección <a href="#cursos-ingreso">más abajo ↓</a></p>
   </div>
 
-  <!-- Grid de cursos posibles -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:40px">
-    <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:22px 18px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
-      <div style="font-size:2rem;margin-bottom:10px">🇬🇧</div>
-      <h4 style="font-size:.95rem;font-weight:700;margin-bottom:6px">Inglés</h4>
-      <p style="font-size:.8rem;color:var(--gt);line-height:1.5">Uno de los cursos más demandados. Agrega niveles básico, intermedio y avanzado.</p>
-    </div>
-    <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:22px 18px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
-      <div style="font-size:2rem;margin-bottom:10px">💻</div>
-      <h4 style="font-size:.95rem;font-weight:700;margin-bottom:6px">Computación</h4>
-      <p style="font-size:.8rem;color:var(--gt);line-height:1.5">Office, diseño básico, redes sociales. Alta demanda en adultos y jóvenes.</p>
-    </div>
-    <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:22px 18px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
-      <div style="font-size:2rem;margin-bottom:10px">🩺</div>
-      <h4 style="font-size:.95rem;font-weight:700;margin-bottom:6px">Cursos Técnicos</h4>
-      <p style="font-size:.8rem;color:var(--gt);line-height:1.5">Enfermería, podología, cosmetología y más — si ya tienes el conocimiento, monetízalo.</p>
-    </div>
-    <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:22px 18px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
-      <div style="font-size:2rem;margin-bottom:10px">📈</div>
-      <h4 style="font-size:.95rem;font-weight:700;margin-bottom:6px">Negocios y Finanzas</h4>
-      <p style="font-size:.8rem;color:var(--gt);line-height:1.5">Emprendimiento, ventas, contabilidad básica. Perfectos para adultos que quieren crecer.</p>
-    </div>
-    <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:22px 18px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
-      <div style="font-size:2rem;margin-bottom:10px">🎨</div>
-      <h4 style="font-size:.95rem;font-weight:700;margin-bottom:6px">Tu Curso Propio</h4>
-      <p style="font-size:.8rem;color:var(--gt);line-height:1.5">¿Ya tienes un curso o habilidad? Lo integramos a tu plataforma y lo vendes como parte de tu escuela.</p>
-    </div>
-    <div style="background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(255,107,0,.04));border:2px dashed rgba(255,107,0,.4);border-radius:12px;padding:22px 18px;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
-      <div style="font-size:2rem">➕</div>
-      <h4 style="font-size:.95rem;font-weight:700;color:var(--naranja)">Lo que tú decidas</h4>
-      <p style="font-size:.8rem;color:var(--gt);line-height:1.5">La plataforma es tuya — agregar nuevos cursos es simple y a tu ritmo.</p>
-    </div>
+  <div class="cat-tabs" role="tablist" aria-label="Tipos de escuela">
+    <button class="cat-tab" type="button" role="tab" id="tab-adultos" aria-controls="cat-adultos" aria-selected="true">🎓 Adultos</button>
+    <button class="cat-tab" type="button" role="tab" id="tab-lic" aria-controls="cat-lic" aria-selected="false" tabindex="-1">🏛️ Licenciaturas</button>
+    <button class="cat-tab" type="button" role="tab" id="tab-dip" aria-controls="cat-dip" aria-selected="false" tabindex="-1">📜 Diplomados</button>
+    <button class="cat-tab" type="button" role="tab" id="tab-tec" aria-controls="cat-tec" aria-selected="false" tabindex="-1">💻 Tecnológica</button>
+    <button class="cat-tab" type="button" role="tab" id="tab-ing" aria-controls="cat-ing" aria-selected="false" tabindex="-1">🇬🇧 Inglés</button>
+    <button class="cat-tab" type="button" role="tab" id="tab-cen" aria-controls="cat-cen" aria-selected="false" tabindex="-1">📘 Ceneval</button>
   </div>
 
-
-  <!-- Licenciaturas con convenio -->
-  <div style="margin-top:50px">
-    <div style="text-align:center;margin-bottom:30px">
-      <div style="display:inline-block;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.3);border-radius:100px;padding:8px 20px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:14px">🎓 Nivel Universitario</div>
-      <h3 style="font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:10px">También Puedes Ofrecer Licenciaturas</h3>
-      <p style="color:#bbb;font-size:.9rem;max-width:600px;margin:0 auto;line-height:1.75">
-        Mediante convenio de certificación con <strong style="color:#fff">Soluciones Académicas</strong>, tus alumnos pueden cursar y acreditar licenciaturas con <strong style="color:#fff">validez oficial en México</strong>.
-      </p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:28px">
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">📣</div><h4 style="font-size:.88rem;font-weight:700">Mercadotecnia</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">⚖️</div><h4 style="font-size:.88rem;font-weight:700">Derecho</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">🏢</div><h4 style="font-size:.88rem;font-weight:700">Administración</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">⚙️</div><h4 style="font-size:.88rem;font-weight:700">Ing. Industrial</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">🌐</div><h4 style="font-size:.88rem;font-weight:700">Negocios Int.</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">📚</div><h4 style="font-size:.88rem;font-weight:700">Pedagogía</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">🧠</div><h4 style="font-size:.88rem;font-weight:700">Psicopedagogía</h4></div>
-      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:18px 14px;text-align:center;transition:all .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'"><div style="font-size:1.8rem;margin-bottom:8px">📊</div><h4 style="font-size:.88rem;font-weight:700">Contaduría</h4></div>
-      <div style="background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(255,107,0,.04));border:2px dashed rgba(255,107,0,.4);border-radius:12px;padding:18px 14px;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px"><div style="font-size:1.8rem">➕</div><h4 style="font-size:.88rem;font-weight:700;color:var(--naranja)">Y más...</h4></div>
-    </div>
-    <div style="background:linear-gradient(135deg,rgba(255,107,0,.1),rgba(255,107,0,.03));border:1px solid rgba(255,107,0,.3);border-radius:16px;padding:28px 30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-      <div style="font-size:2.5rem;flex-shrink:0">🏛️</div>
-      <div>
-        <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Convenio de Certificación con Soluciones Académicas</h3>
-        <p style="font-size:.85rem;color:#bbb;line-height:1.7">Tus alumnos reciben su <strong style="color:#fff">título y cédula federal</strong> con validez oficial en México — ese es el diferenciador que pocos negocios educativos pueden ofrecer.</p>
+  <!-- Educación para adultos -->
+  <div class="cat-panel" role="tabpanel" id="cat-adultos" aria-labelledby="tab-adultos" tabindex="0">
+    <h3>Educación para adultos</h3>
+    <p class="cat-meta">Primaria, Secundaria y Preparatoria</p>
+    <div class="cat-cols">
+      <div class="cat-box">
+        <h4>Primaria</h4>
+        <div class="sm">18 materias · 3, 6 o 9 meses</div>
+      </div>
+      <div class="cat-box">
+        <h4>Secundaria</h4>
+        <div class="sm">12 materias</div>
+        <ul>
+          <li>Matemáticas I-III</li>
+          <li>Español I-III</li>
+          <li>Ciencias Naturales I-II</li>
+          <li>Ciencias Sociales I-II</li>
+          <li>Inglés Básico</li>
+          <li>Tecnología y Vida Digital</li>
+        </ul>
+      </div>
+      <div class="cat-box">
+        <h4>Preparatoria</h4>
+        <div class="sm">12 materias</div>
+        <ul>
+          <li>Conocimiento matemático I-II</li>
+          <li>Lengua y comunicación I</li>
+          <li>Comprensión lectora I</li>
+          <li>Inglés 1-2</li>
+          <li>Comunicación digital</li>
+          <li>Pensamiento digital y programación básica</li>
+          <li>Historia e identidad universitaria</li>
+          <li>Sexualidad y género</li>
+          <li>Estilo de vida saludable</li>
+          <li>Tutoría de ingreso I</li>
+        </ul>
       </div>
     </div>
+    <p class="cat-aviso">La certificación se tramita aparte con la casa certificadora y tiene su propio costo. La constancia de la plataforma es de avance.</p>
   </div>
-  <!-- Banner destacado -->
-  <div style="background:linear-gradient(135deg,rgba(255,107,0,.1),rgba(255,107,0,.03));border:1px solid rgba(255,107,0,.3);border-radius:16px;padding:32px 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
-    <div style="font-size:3rem;flex-shrink:0">🔓</div>
-    <div>
-      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">Plataforma Abierta — Sin Límite de Cursos</h3>
-      <p style="font-size:.88rem;color:#bbb;line-height:1.7">No estás atado solo a secundaria y prepa. Conforme tu escuela crece, <strong style="color:#fff">tú decides qué nuevos cursos agregar</strong> — ya sea inglés, un curso técnico que tú dominas, o cualquier programa que tu mercado demande. Cada curso nuevo es una nueva fuente de ingresos para tu escuela.</p>
+
+  <!-- Licenciaturas -->
+  <div class="cat-panel" role="tabpanel" id="cat-lic" aria-labelledby="tab-lic" tabindex="0">
+    <h3>Licenciaturas Ejecutivas</h3>
+    <p class="cat-meta">6, 12 o 18 meses · 32 materias por carrera (24 en el TSU)</p>
+    <div class="cat-chips">
+      <span>Administración</span>
+      <span>Ciencias Políticas y Administración Pública</span>
+      <span>Contaduría</span>
+      <span>Criminología y Criminalística</span>
+      <span>Derecho</span>
+      <span>Diseño Gráfico</span>
+      <span>Ingeniería Industrial</span>
+      <span>Ingeniería en Sistemas Computacionales</span>
+      <span>Mercadotecnia</span>
+      <span>Pedagogía</span>
+      <span>Psicología</span>
+      <span>Psicopedagogía</span>
+      <span>Relaciones Internacionales</span>
+      <span>TSU en Enfermería</span>
     </div>
+    <p class="cat-aviso">La titulación se tramita aparte con su propio costo.</p>
+  </div>
+
+  <!-- Diplomados -->
+  <div class="cat-panel" role="tabpanel" id="cat-dip" aria-labelledby="tab-dip" tabindex="0">
+    <h3>Diplomados</h3>
+    <p class="cat-meta">22 diplomados en 5 áreas</p>
+    <div class="cat-cols">
+      <div class="cat-box">
+        <h4>Belleza y estética</h4>
+        <ul>
+          <li>Extensiones de Pestañas</li>
+          <li>Belleza Integral</li>
+          <li>Cosmetología Facial y Corporal</li>
+          <li>Cosmiatría Estética</li>
+          <li>Estética Facial y Corporal con Aparatología</li>
+          <li>Microblading y Diseño de Cejas</li>
+          <li>Micropigmentación Estética Facial</li>
+          <li>Micropunción con Dermapen</li>
+        </ul>
+      </div>
+      <div class="cat-box">
+        <h4>Salud y cuidado</h4>
+        <ul>
+          <li>Auxiliar en Enfermería</li>
+          <li>Cuidado del Adulto Mayor</li>
+          <li>Laboratorio de Prótesis Dental Fija y Removible</li>
+          <li>Asistencia en Terapias Tradicionales y Complementarias</li>
+        </ul>
+      </div>
+      <div class="cat-box">
+        <h4>Negocios y ventas</h4>
+        <ul>
+          <li>Asesoría Inmobiliaria</li>
+          <li>Atención a Clientes</li>
+          <li>Coaching Profesional</li>
+          <li>Ventas Consultivas</li>
+        </ul>
+      </div>
+      <div class="cat-box">
+        <h4>Educación y desarrollo humano</h4>
+        <ul>
+          <li>Diseño de Cursos Presenciales</li>
+          <li>Evaluación de Competencias Laborales</li>
+          <li>Facilitación de Prácticas Socioemocionales</li>
+          <li>Habilidades Socioemocionales</li>
+        </ul>
+      </div>
+      <div class="cat-box">
+        <h4>Tecnología</h4>
+        <ul>
+          <li>Ciberseguridad para el Usuario en la Organización</li>
+          <li>Creación de Contenido Digital con IA Generativa</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cat-aviso">La certificación del estándar de competencia la emite el CONOCER a través de un centro evaluador, con su propio proceso y costo.</p>
+  </div>
+
+  <!-- Escuela Tecnológica -->
+  <div class="cat-panel" role="tabpanel" id="cat-tec" aria-labelledby="tab-tec" tabindex="0">
+    <h3>Escuela Tecnológica</h3>
+    <p class="cat-meta">Cursos prácticos para adultos, jóvenes y niños</p>
+    <div class="cat-cols">
+      <div class="cat-box"><h4>Excel con IA</h4><div class="sm">15+ años · 24 lecciones</div></div>
+      <div class="cat-box"><h4>Computación básica y Word con IA</h4><div class="sm">15+ años · 20 lecciones</div></div>
+      <div class="cat-box"><h4>IA para el trabajo y los negocios con ChatGPT</h4><div class="sm">18+ años · 20 lecciones</div></div>
+      <div class="cat-box"><h4>Programación para niños con Scratch</h4><div class="sm">7 a 10 años · 20 lecciones</div></div>
+      <div class="cat-box"><h4>Crea tus videojuegos con Roblox Studio <span class="ttag prox">Próximamente</span></h4><div class="sm">8 a 13 años</div></div>
+    </div>
+    <p class="cat-sub">En preparación</p>
+    <div class="cat-chips">
+      <span>Power BI</span>
+      <span>Python</span>
+      <span>Imágenes y videos con IA</span>
+      <span>Ciberseguridad básica</span>
+      <span>Inteligencia emocional</span>
+      <span>Finanzas personales</span>
+      <span>Excel y ChatGPT para tu negocio</span>
+      <span>Automatiza tu negocio con IA</span>
+      <span>Canva</span>
+      <span>SQL</span>
+      <span>Python para niños</span>
+      <span>IA para niños</span>
+    </div>
+  </div>
+
+  <!-- Inglés -->
+  <div class="cat-panel" role="tabpanel" id="cat-ing" aria-labelledby="tab-ing" tabindex="0">
+    <h3>Escuela de Inglés</h3>
+    <p class="cat-meta">Adultos y niños · niveles A1, A2 y B1</p>
+    <div class="cat-cols">
+      <div class="cat-box"><h4>Inglés para adultos</h4><div class="sm">A1 · A2 · B1</div></div>
+      <div class="cat-box"><h4>Inglés para niños</h4><div class="sm">A1 · A2 · B1</div></div>
+      <div class="cat-box"><h4>Examen de nivel CEFR</h4><div class="sm">y constancia</div></div>
+    </div>
+    <p class="cat-aviso"><strong>El dueño no necesita hablar inglés ni dar clases: solo administra.</strong></p>
+  </div>
+
+  <!-- Preparación Ceneval -->
+  <div class="cat-panel" role="tabpanel" id="cat-cen" aria-labelledby="tab-cen" tabindex="0">
+    <h3>Preparación Ceneval <span class="ttag prox">Próximamente</span></h3>
+    <p class="cat-meta">Con simulador del examen</p>
+    <div class="cat-chips">
+      <span>Acredita-Bach</span>
+      <span>EGEL Plus</span>
+      <span>Acuerdo 286 (fase escrita)</span>
+      <span>EXANI-III</span>
+    </div>
+    <p class="cat-aviso">En producción, sin fecha comprometida. Cursos de preparación sin relación con el Ceneval ni la SEP; no garantizan aprobar.</p>
   </div>
 </section>
 
@@ -812,31 +1044,43 @@ footer strong{color:var(--naranja);font-weight:700}
         <div style="font-size:1.7rem;margin-bottom:10px">📝</div>
         <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">EXANI-II <span style="color:var(--gt);font-weight:500">(Ceneval)</span></h4>
         <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">El examen de ingreso a licenciatura de más de 150 universidades públicas del país: UANL, UADY, UAS, UV, UAEMéx, UNISON y muchas más.</p>
+        <span class="lec">38 lecciones</span>
       </div>
       <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:24px 20px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
         <div style="font-size:1.7rem;margin-bottom:10px">🏛️</div>
         <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">Examen UNAM</h4>
         <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">Concurso de selección a licenciatura de la UNAM, con las materias de las cuatro áreas.</p>
+        <span class="lec">42 lecciones</span>
       </div>
       <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:24px 20px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
         <div style="font-size:1.7rem;margin-bottom:10px">⚙️</div>
         <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">Examen IPN</h4>
         <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">Admisión a nivel superior del Politécnico, con el peso real de cada materia por rama.</p>
+        <span class="lec">40 lecciones</span>
       </div>
       <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:24px 20px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
         <div style="font-size:1.7rem;margin-bottom:10px">📊</div>
         <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">PAA — UdeG</h4>
         <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">La Prueba de Aptitud Académica del College Board con la que se entra a la Universidad de Guadalajara.</p>
+        <span class="lec">39 lecciones</span>
       </div>
       <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:24px 20px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
         <div style="font-size:1.7rem;margin-bottom:10px">🏫</div>
         <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">Ingreso a Prepa</h4>
         <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">EXANI-I, PIENSE II y preparación general para los exámenes de las prepas universitarias de cada estado.</p>
+        <span class="lec">38 lecciones</span>
       </div>
       <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:24px 20px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
         <div style="font-size:1.7rem;margin-bottom:10px">📚</div>
-        <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">Prepa UNAM/IPN</h4>
+        <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px">Prepa UNAM/IPN <span style="color:var(--gt);font-weight:500">(ECOEMS)</span></h4>
         <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">El examen para CCH, Prepas y Vocacionales en CDMX y Estado de México: hoy las únicas prepas de la zona que piden examen.</p>
+        <span class="lec">41 lecciones</span>
+      </div>
+      <div style="background:var(--negro3);border:1px solid rgba(255,107,0,.15);border-radius:12px;padding:24px 20px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(255,107,0,.5)'" onmouseout="this.style.borderColor='rgba(255,107,0,.15)'">
+        <div style="font-size:1.7rem;margin-bottom:10px">🧩</div>
+        <h4 style="font-size:.98rem;font-weight:700;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">EXCOBA <span class="ttag">Nuevo</span></h4>
+        <p style="font-size:.83rem;color:var(--gt2);line-height:1.6">Preparación para el Examen de Competencias Básicas (EXCOBA).</p>
+        <span class="lec">47 lecciones</span>
       </div>
     </div>
 
@@ -844,7 +1088,7 @@ footer strong{color:var(--naranja);font-weight:700}
       <div style="background:linear-gradient(135deg,rgba(255,107,0,.08),rgba(255,107,0,.03));border:1px solid rgba(255,107,0,.25);border-radius:16px;padding:28px 24px">
         <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:16px">Tu escuela de cursos llega lista para vender</h3>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--txt-1);line-height:1.6"><span style="flex-shrink:0">✅</span> 6 cursos completos con más de 230 lecciones listas desde el día uno</div>
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--txt-1);line-height:1.6"><span style="flex-shrink:0">✅</span> 7 cursos completos con 285 lecciones listas desde el día uno</div>
           <div style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--txt-1);line-height:1.6"><span style="flex-shrink:0">✅</span> Exámenes de práctica con calificación al instante y la explicación de cada pregunta</div>
           <div style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--txt-1);line-height:1.6"><span style="flex-shrink:0">✅</span> Plataforma con tu logo, tus colores y tu dominio</div>
           <div style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--txt-1);line-height:1.6"><span style="flex-shrink:0">✅</span> Tú decides el precio de cada curso — la utilidad es tuya</div>
@@ -879,7 +1123,8 @@ footer strong{color:var(--naranja);font-weight:700}
       <a class="btn-p" onclick="trackCalCursos(event)" href="/agendar?utm_source=mev&amp;utm_content=cursos-ingreso" style="font-size:1.02rem;padding:17px 38px">🎓 Quiero vender cursos de ingreso →</a>
     </div>
 
-    <p style="font-size:.7rem;color:var(--gt);opacity:.85;line-height:1.65;max-width:760px;margin:30px auto 0;text-align:center">Cursos de preparación con contenido propio e independiente. MEV y las escuelas de sus clientes no están afiliadas ni avaladas por las instituciones educativas mencionadas; sus nombres se usan únicamente para identificar el examen que cada curso ayuda a preparar.</p>
+    <p style="font-size:.78rem;color:var(--gt2);line-height:1.65;max-width:760px;margin:30px auto 0;text-align:center">Cursos de preparación sin relación con las instituciones que aplican el examen; no garantizan el ingreso.</p>
+    <p style="font-size:.7rem;color:var(--gt);opacity:.85;line-height:1.65;max-width:760px;margin:10px auto 0;text-align:center">Cursos de preparación con contenido propio e independiente. MEV y las escuelas de sus clientes no están afiliadas ni avaladas por las instituciones educativas mencionadas; sus nombres se usan únicamente para identificar el examen que cada curso ayuda a preparar.</p>
 
   </div>
 </section>
@@ -906,6 +1151,25 @@ footer strong{color:var(--naranja);font-weight:700}
   </div>
   <p style="text-align:center;color:var(--gt);font-size:.85rem;margin-top:24px">👇 El precio y cómo adquirirla están más abajo</p>
   <p style="text-align:center;color:var(--gt);font-size:.72rem;max-width:620px;margin:14px auto 0;line-height:1.6;opacity:.8">Proyección ilustrativa. Los resultados dependen de tu esfuerzo, mercado y operación; no representan garantía de ingresos.</p>
+</section>
+
+<!-- NÚMEROS CLAROS (catálogo dic-2026) -->
+<section class="nums reveal" id="numeros-claros">
+  <div class="sl" style="justify-content:center">Precios Sugeridos</div>
+  <h2>Números <span>Claros</span></h2>
+  <p class="intro">Cuánto ingresa tu escuela según lo que vendas</p>
+  <table>
+    <thead><tr><th>Tipo</th><th>Ejemplo</th><th>Precio por alumno</th><th>Ingreso bruto</th></tr></thead>
+    <tbody>
+      <tr><td>Prepa o Secundaria</td><td data-l="Ejemplo">10 alumnos, 6 meses</td><td data-l="Precio por alumno">$6,599</td><td class="tot" data-l="Ingreso bruto">$65,990</td></tr>
+      <tr><td>Primaria</td><td data-l="Ejemplo">10 alumnos, 9 meses</td><td data-l="Precio por alumno">$6,899</td><td class="tot" data-l="Ingreso bruto">$68,990</td></tr>
+      <tr><td>Licenciatura</td><td data-l="Ejemplo">5 alumnos, 12 meses</td><td data-l="Precio por alumno">$18,900</td><td class="tot" data-l="Ingreso bruto">$94,500</td></tr>
+      <tr><td>Curso de ingreso</td><td data-l="Ejemplo">20 alumnos</td><td data-l="Precio por alumno">$2,490</td><td class="tot" data-l="Ingreso bruto">$49,800</td></tr>
+      <tr><td>Curso tecnológico</td><td data-l="Ejemplo">15 alumnos, 1 curso</td><td data-l="Precio por alumno">$2,000</td><td class="tot" data-l="Ingreso bruto">$30,000</td></tr>
+    </tbody>
+  </table>
+  <p class="nums-line">Con los precios sugeridos, <strong>2 alumnos de prepa en 6 meses ($13,198)</strong> ya cubren tu inversión.</p>
+  <p class="nums-aviso">Ejemplos de ingreso bruto con precios sugeridos, no una promesa ni una garantía. No incluyen certificación, titulación ni trámites. Los complementos se agregan con su propio costo.</p>
 </section>
 
 <!-- CTA INTERMEDIO · tras calculadora -->
@@ -950,6 +1214,12 @@ footer strong{color:var(--naranja);font-weight:700}
     <div class="pc"><div class="em">👨‍⚕️</div><h4>Profesionista</h4><p>Enfermera, podólogo, maestro. Monetiza tu conocimiento enseñando a cientos de alumnos.</p></div>
     <div class="pc"><div class="em">🌎</div><h4>Familia con Dólares</h4><p>$10,000 pesos son menos de $500 dólares. Invierte en tu propio negocio educativo en México.</p></div>
     <div class="pc"><div class="em">💼</div><h4>Vendedor Nato</h4><p>Ya tienes red y habilidades. Ahora úsalas para un negocio 100% tuyo y escalable.</p></div>
+  </div>
+  <p class="intro" style="margin:50px 0 22px;font-weight:600;color:var(--txt-1)">3 ideas de negocio para arrancar</p>
+  <div class="pg" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="pc"><div class="em">🏢</div><h4>Centro de capacitación empresarial</h4><p>Centro de capacitación empresarial en línea: ventas, atención a clientes, coaching y asesoría inmobiliaria para negocios de tu ciudad.</p></div>
+    <div class="pc"><div class="em">☀️</div><h4>Cursos de verano</h4><p>Cursos de verano de Scratch y Roblox para niños, y Excel e IA para adultos que trabajan.</p></div>
+    <div class="pc"><div class="em">📅</div><h4>Temporada de exámenes</h4><p>Abre inscripciones de tu curso de ingreso 2 a 3 meses antes de la convocatoria de la universidad de tu ciudad.</p></div>
   </div>
 </section>
 
@@ -1070,6 +1340,7 @@ footer strong{color:var(--naranja);font-weight:700}
 <!-- FAQ -->
 <section class="faq reveal">
   <h2>Preguntas Frecuentes</h2>
+  <div class="fi"><div class="fq">¿Qué incluyen los $10,000 y qué son los complementos? <span class="ar">+</span></div><div class="fa" id="faq-incluye">Los $10,000 incluyen: Educación para adultos (primaria, secundaria y prepa). Son complementos, con su propio costo: Licenciaturas Ejecutivas, Diplomados, Cursos de ingreso, Escuela Tecnológica y Escuela de Inglés. Pregunta a tu asesor qué incluye tu paquete.</div></div>
   <div class="fi"><div class="fq">¿Necesito experiencia en educación o tecnología? <span class="ar">+</span></div><div class="fa">No. Te entregamos todo configurado y listo. La capacitación incluida te enseña a operar todo sin conocimientos previos.</div></div>
   <div class="fi"><div class="fq">¿Cómo funciona la validez oficial? <span class="ar">+</span></div><div class="fa">Tu escuela opera bajo convenio con Soluciones Académicas, lo que permite acreditar a tus alumnos de forma oficial y legal con validez en México y Estados Unidos. Tus alumnos pueden continuar en cualquier universidad de México o USA — ese es el argumento más poderoso con los padres de familia.</div></div>
   <div class="fi"><div class="fq">¿Cuánto tiempo tarda en estar lista mi escuela? <span class="ar">+</span></div><div class="fa">En pocas semanas ya puedes estar operando. No hay construcción ni trámites de local. La instalación del sistema es rápida.</div></div>
@@ -1274,6 +1545,40 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
 const _nav=document.querySelector('nav');
 if(_nav){const _onScroll=()=>{if(window.scrollY>16)_nav.classList.add('scrolled');else _nav.classList.remove('scrolled')};window.addEventListener('scroll',_onScroll,{passive:true});_onScroll()}
+</script>
+
+<!-- CATÁLOGO DIC-2026: etiquetas desde TIPOS_INCLUIDOS + pestañas del catálogo -->
+<script>
+(function(){
+  var T=(typeof TIPOS_INCLUIDOS==='object'&&TIPOS_INCLUIDOS)||{};
+  var NOMBRES={adultos:'Educación para adultos (primaria, secundaria y prepa)',licenciaturas:'Licenciaturas Ejecutivas',diplomados:'Diplomados',ingreso:'Cursos de ingreso',tecnologica:'Escuela Tecnológica',ingles:'Escuela de Inglés'};
+  function esInc(v){return String(v||'').toUpperCase()==='INCLUIDO';}
+  document.querySelectorAll('.ttag[data-tipo]').forEach(function(el){
+    var v=T[el.getAttribute('data-tipo')]; if(!v)return;
+    el.textContent=String(v).toUpperCase(); el.classList.toggle('inc',esInc(v));
+  });
+  function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
+  var inc=[],comp=[];
+  Object.keys(NOMBRES).forEach(function(k){(esInc(T[k])?inc:comp).push(NOMBRES[k]);});
+  var fa=document.getElementById('faq-incluye');
+  if(fa&&(inc.length||comp.length)){
+    fa.textContent=(inc.length?'Los $10,000 incluyen: '+lista(inc)+'. ':'')+(comp.length?(comp.length>1?'Son complementos':'Es complemento')+', con su propio costo: '+lista(comp)+'. ':'')+'Pregunta a tu asesor qué incluye tu paquete.';
+  }
+  var cat=document.getElementById('catalogo'); if(!cat)return;
+  var tabs=[].slice.call(cat.querySelectorAll('[role="tab"]'));
+  function sel(t,foco){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});
+    if(foco)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t,false);});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null)return; e.preventDefault(); sel(tabs[(j+tabs.length)%tabs.length],true);
+    });
+  });
+  cat.classList.add('cat-js'); sel(tabs[0],false);
+})();
 </script>
 
 
