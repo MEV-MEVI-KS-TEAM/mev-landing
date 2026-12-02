@@ -19,19 +19,19 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <title>Mi Escuela Virtual — Tu Propio Negocio Educativo en Línea por $10,000</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>
-/* ===== CATÁLOGO: qué tipo de escuela viene incluido en los $10,000 y qué es complemento =====
-   Cambia aquí la etiqueta de cada tipo (una línea por tipo). Valores: 'INCLUIDO' o 'COMPLEMENTO'.
-   Se usa en las tarjetas de "¿Qué tipo de escuela quieres tener?", en las etiquetas de la pestaña
-   "Adultos" del catálogo y en la pregunta frecuente
-   "¿Qué incluyen los $10,000 y qué son los complementos?". */
-var TIPOS_INCLUIDOS = {
-  secprepa:      'INCLUIDO',     // Secundaria y Prepa para adultos
-  primaria:      'COMPLEMENTO',  // Primaria para adultos
-  licenciaturas: 'COMPLEMENTO',  // Licenciaturas Ejecutivas
-  diplomados:    'COMPLEMENTO',  // Diplomados
-  ingreso:       'COMPLEMENTO',  // Cursos de ingreso
-  tecnologica:   'COMPLEMENTO',  // Escuela Tecnológica
-  ingles:        'COMPLEMENTO'   // Escuela de Inglés
+/* ===== CATÁLOGO: precio de cada tipo de escuela =====
+   El cliente elige su tipo de escuela; cada tipo con precio cuesta $10,000 pago único por sí solo.
+   Cambia aquí el texto de cada tipo (una línea por tipo). Se pinta en las tarjetas de "Elige tu escuela",
+   en la pestaña "Adultos" del catálogo y en la pregunta frecuente "¿Qué incluyen los $10,000?"
+   (todo tipo con '$10,000 · pago único' se agrega solo a la lista de esa respuesta). */
+var PRECIO_TIPO = {
+  secprepa:      '$10,000 · pago único',   // Secundaria y Prepa para adultos
+  tecnologica:   '$10,000 · pago único',   // Escuela Tecnológica
+  ingles:        '$10,000 · pago único',   // Escuela de Inglés
+  ingreso:       '$10,000 · pago único',   // Cursos de ingreso
+  primaria:      'Pregunta a tu asesor',   // Primaria para adultos
+  licenciaturas: 'Pregunta a tu asesor',   // Licenciaturas Ejecutivas
+  diplomados:    'Pregunta a tu asesor'    // Diplomados
 };
 </script>
 <style>
@@ -442,6 +442,8 @@ footer strong{color:var(--naranja);font-weight:700}
 .ttag{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:5px 11px;border-radius:100px;border:1px solid var(--line-4);background:rgba(255,107,0,.10);color:var(--naranja);white-space:nowrap;line-height:1.2}
 .ttag.inc{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.32);color:var(--green-soft)}
 .ttag.prox{background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--gt2)}
+.ttag.precio{text-transform:none;letter-spacing:.3px;font-size:.74rem}
+.cat-par{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem;font-weight:700;color:var(--blanco);margin:-6px 0 14px}
 
 /* ¿Qué tipo de escuela quieres tener? */
 .tipos{padding:90px 5%;background:var(--negro2);text-align:center;position:relative;overflow:hidden}
@@ -637,22 +639,22 @@ footer strong{color:var(--naranja);font-weight:700}
   </div>
 </section>
 
-<!-- TIPOS DE ESCUELA (catálogo dic-2026). Las etiquetas salen de TIPOS_INCLUIDOS (inicio del archivo). -->
+<!-- TIPOS DE ESCUELA (catálogo dic-2026). Las etiquetas de precio salen de PRECIO_TIPO (inicio del archivo). -->
 <section class="tipos reveal" id="tipos-escuela">
   <div class="sl" style="justify-content:center">Tú Eliges</div>
-  <h2>¿Qué Tipo de Escuela <span>Quieres Tener?</span></h2>
-  <p class="intro">No solo abres una prepa en línea. Empieza con un tipo y suma otros cuando quieras.</p>
+  <h2>Elige <span>Tu Escuela</span></h2>
+  <p class="intro">Tú decides qué tipo de escuela quieres tener: la que elijas cuesta $10,000, pago único.</p>
   <div class="tipos-grid">
-    <div class="tipo"><span class="ttag" data-tipo="secprepa">INCLUIDO</span><div class="em">🎓</div><h3>Secundaria y Prepa para adultos</h3><p>Secundaria y Preparatoria en 3 o 6 meses, con opción de certificación.</p></div>
-    <div class="tipo"><span class="ttag" data-tipo="primaria">COMPLEMENTO</span><div class="em">✏️</div><h3>Primaria para adultos</h3><p>Primaria en 3, 6 o 9 meses para quien no la terminó.</p></div>
-    <div class="tipo"><span class="ttag" data-tipo="licenciaturas">COMPLEMENTO</span><div class="em">🏛️</div><h3>Licenciaturas Ejecutivas</h3><p>14 carreras en 6, 12 o 18 meses para adultos que trabajan.</p></div>
-    <div class="tipo"><span class="ttag" data-tipo="diplomados">COMPLEMENTO</span><div class="em">📜</div><h3>Diplomados</h3><p>22 diplomados de belleza, salud, negocios, educación y tecnología.</p></div>
-    <div class="tipo"><span class="ttag" data-tipo="ingreso">COMPLEMENTO</span><div class="em">📝</div><h3>Cursos de ingreso</h3><p>7 cursos para pasar el examen: EXANI-II, UNAM, IPN, PAA, prepa y más.</p></div>
-    <div class="tipo"><span class="ttag" data-tipo="tecnologica">COMPLEMENTO</span><div class="em">💻</div><h3>Escuela Tecnológica</h3><p>Excel, Word, inteligencia artificial y programación para niños.</p></div>
-    <div class="tipo"><span class="ttag" data-tipo="ingles">COMPLEMENTO</span><div class="em">🗣️</div><h3>Escuela de Inglés</h3><p>Inglés para adultos y niños, niveles A1, A2 y B1, con examen de nivel.</p></div>
-    <div class="tipo combo"><div class="em">➕</div><h3>¡Combínalas!</h3><p>Una escuela puede tener varios tipos a la vez. Tú decides qué vender.</p></div>
+    <div class="tipo"><span class="ttag precio inc" data-tipo="secprepa">$10,000 · pago único</span><div class="em">🎓</div><h3>Secundaria y Prepa para adultos</h3><p>Secundaria y Preparatoria en 3 o 6 meses, con opción de certificación.</p></div>
+    <div class="tipo"><span class="ttag precio" data-tipo="primaria">Pregunta a tu asesor</span><div class="em">✏️</div><h3>Primaria para adultos</h3><p>Primaria en 3, 6 o 9 meses para quien no la terminó.</p></div>
+    <div class="tipo"><span class="ttag precio" data-tipo="licenciaturas">Pregunta a tu asesor</span><div class="em">🏛️</div><h3>Licenciaturas Ejecutivas</h3><p>14 carreras en 6, 12 o 18 meses para adultos que trabajan.</p></div>
+    <div class="tipo"><span class="ttag precio" data-tipo="diplomados">Pregunta a tu asesor</span><div class="em">📜</div><h3>Diplomados</h3><p>22 diplomados de belleza, salud, negocios, educación y tecnología.</p></div>
+    <div class="tipo"><span class="ttag precio inc" data-tipo="ingreso">$10,000 · pago único</span><div class="em">📝</div><h3>Cursos de ingreso</h3><p>7 cursos para pasar el examen: EXANI-II, UNAM, IPN, PAA, prepa y más.</p></div>
+    <div class="tipo"><span class="ttag precio inc" data-tipo="tecnologica">$10,000 · pago único</span><div class="em">💻</div><h3>Escuela Tecnológica</h3><p>Excel, Word, inteligencia artificial y programación para niños.</p></div>
+    <div class="tipo"><span class="ttag precio inc" data-tipo="ingles">$10,000 · pago único</span><div class="em">🗣️</div><h3>Escuela de Inglés</h3><p>Inglés para adultos y niños, niveles A1, A2 y B1, con examen de nivel.</p></div>
+    <div class="tipo combo"><div class="em">➕</div><h3>¡Combínalas!</h3><p>¿Quieres más de un tipo? Una escuela puede tener varios a la vez: tu asesor te arma el paquete.</p></div>
   </div>
-  <p class="tipos-nota">Los complementos se agregan con su propio costo. Tu asesor te dice qué incluye tu paquete.</p>
+  <p class="tipos-nota">Elige uno para arrancar y suma otros cuando quieras. Tu asesor te ayuda a escoger el que más le conviene a tu ciudad.</p>
 </section>
 
 
@@ -846,13 +848,10 @@ footer strong{color:var(--naranja);font-weight:700}
   <div class="cat-panel" role="tabpanel" id="cat-adultos" aria-labelledby="tab-adultos" tabindex="0">
     <h3>Educación para adultos</h3>
     <p class="cat-meta">Primaria, Secundaria y Preparatoria</p>
+    <p class="cat-par">Secundaria y Preparatoria <span class="ttag precio inc" data-tipo="secprepa">$10,000 · pago único</span></p>
     <div class="cat-cols">
       <div class="cat-box">
-        <h4>Primaria <span class="ttag" data-tipo="primaria">COMPLEMENTO</span></h4>
-        <div class="sm">18 materias · 3, 6 o 9 meses</div>
-      </div>
-      <div class="cat-box">
-        <h4>Secundaria <span class="ttag" data-tipo="secprepa">INCLUIDO</span></h4>
+        <h4>Secundaria</h4>
         <div class="sm">12 materias</div>
         <ul>
           <li>Matemáticas I-III</li>
@@ -864,7 +863,7 @@ footer strong{color:var(--naranja);font-weight:700}
         </ul>
       </div>
       <div class="cat-box">
-        <h4>Preparatoria <span class="ttag" data-tipo="secprepa">INCLUIDO</span></h4>
+        <h4>Preparatoria</h4>
         <div class="sm">12 materias</div>
         <ul>
           <li>Conocimiento matemático I-II</li>
@@ -878,6 +877,10 @@ footer strong{color:var(--naranja);font-weight:700}
           <li>Estilo de vida saludable</li>
           <li>Tutoría de ingreso I</li>
         </ul>
+      </div>
+      <div class="cat-box">
+        <h4>Primaria <span class="ttag precio" data-tipo="primaria">Pregunta a tu asesor</span></h4>
+        <div class="sm">18 materias · 3, 6 o 9 meses</div>
       </div>
     </div>
     <p class="cat-aviso">La certificación se tramita aparte con la casa certificadora y tiene su propio costo. La constancia de la plataforma es de avance.</p>
@@ -1157,7 +1160,7 @@ footer strong{color:var(--naranja);font-weight:700}
     </tbody>
   </table>
   <p class="nums-line">Con los precios sugeridos, <strong>2 alumnos de prepa en 6 meses ($13,198)</strong> ya cubren tu inversión.</p>
-  <p class="nums-aviso">Ejemplos de ingreso bruto con precios sugeridos, no una promesa ni una garantía. No incluyen certificación, titulación ni trámites. Los complementos se agregan con su propio costo.</p>
+  <p class="nums-aviso">Ejemplos de ingreso bruto con precios sugeridos, no una promesa ni una garantía. No incluyen certificación, titulación ni trámites. Si combinas varios tipos de escuela, tu asesor te da precio.</p>
 </section>
 
 <!-- CTA INTERMEDIO · tras calculadora -->
@@ -1281,7 +1284,7 @@ footer strong{color:var(--naranja);font-weight:700}
     <div class="pn"><span>$</span>10,000</div>
     <p class="ps">pesos mexicanos · pago único</p>
     <ul class="pi">
-      <li><span class="ck">✅</span> Plataforma de estudios secundaria y prepa — contenido ya cargado, acceso 24/7 sin profesores</li>
+      <li><span class="ck">✅</span> Plataforma con el tipo de escuela que elijas (secundaria y prepa, tecnológica, inglés o cursos de ingreso) — contenido ya cargado, acceso 24/7 sin profesores</li>
       <li><span class="ck">✅</span> Panel de control integrado — alumnos, cobros y reportes en la misma plataforma</li>
       <li><span class="ck">✅</span> Convenio con Soluciones Académicas — validez oficial en México y EE.UU.</li>
       <li><span class="ck">✅</span> Página web profesional lista para captar alumnos</li>
@@ -1328,7 +1331,7 @@ footer strong{color:var(--naranja);font-weight:700}
 <!-- FAQ -->
 <section class="faq reveal">
   <h2>Preguntas Frecuentes</h2>
-  <div class="fi"><div class="fq">¿Qué incluyen los $10,000 y qué son los complementos? <span class="ar">+</span></div><div class="fa" id="faq-incluye">Los $10,000 incluyen tu escuela de Secundaria y Preparatoria para adultos. Son complementos, con su propio costo: Primaria, Licenciaturas Ejecutivas, Diplomados, Cursos de ingreso, Escuela Tecnológica y Escuela de Inglés. Pregunta a tu asesor qué incluye tu paquete.</div></div>
+  <div class="fi"><div class="fq">¿Qué incluyen los $10,000? <span class="ar">+</span></div><div class="fa" id="faq-incluye">Tu escuela completa del tipo que elijas: Secundaria y Prepa, Escuela Tecnológica, Escuela de Inglés o Cursos de ingreso, con tu marca, tu página y el contenido listo. ¿Quieres combinar varios tipos en la misma escuela? Tu asesor te arma el paquete y te da precio.</div></div>
   <div class="fi"><div class="fq">¿Necesito experiencia en educación o tecnología? <span class="ar">+</span></div><div class="fa">No. Te entregamos todo configurado y listo. La capacitación incluida te enseña a operar todo sin conocimientos previos.</div></div>
   <div class="fi"><div class="fq">¿Cómo funciona la validez oficial? <span class="ar">+</span></div><div class="fa">Tu escuela opera bajo convenio con Soluciones Académicas, lo que permite acreditar a tus alumnos de forma oficial y legal con validez en México y Estados Unidos. Tus alumnos pueden continuar en cualquier universidad de México o USA — ese es el argumento más poderoso con los padres de familia.</div></div>
   <div class="fi"><div class="fq">¿Cuánto tiempo tarda en estar lista mi escuela? <span class="ar">+</span></div><div class="fa">En pocas semanas ya puedes estar operando. No hay construcción ni trámites de local. La instalación del sistema es rápida.</div></div>
@@ -1535,22 +1538,21 @@ const _nav=document.querySelector('nav');
 if(_nav){const _onScroll=()=>{if(window.scrollY>16)_nav.classList.add('scrolled');else _nav.classList.remove('scrolled')};window.addEventListener('scroll',_onScroll,{passive:true});_onScroll()}
 </script>
 
-<!-- CATÁLOGO DIC-2026: etiquetas desde TIPOS_INCLUIDOS + pestañas del catálogo -->
+<!-- CATÁLOGO DIC-2026: etiquetas de precio desde PRECIO_TIPO + pestañas del catálogo -->
 <script>
 (function(){
-  var T=(typeof TIPOS_INCLUIDOS==='object'&&TIPOS_INCLUIDOS)||{};
-  var NOMBRES={secprepa:'tu escuela de Secundaria y Preparatoria para adultos',primaria:'Primaria',licenciaturas:'Licenciaturas Ejecutivas',diplomados:'Diplomados',ingreso:'Cursos de ingreso',tecnologica:'Escuela Tecnológica',ingles:'Escuela de Inglés'};
-  function esInc(v){return String(v||'').toUpperCase()==='INCLUIDO';}
+  var T=(typeof PRECIO_TIPO==='object'&&PRECIO_TIPO)||{};
+  var NOMBRES={secprepa:'Secundaria y Prepa',tecnologica:'Escuela Tecnológica',ingles:'Escuela de Inglés',ingreso:'Cursos de ingreso',primaria:'Primaria para adultos',licenciaturas:'Licenciaturas Ejecutivas',diplomados:'Diplomados'};
+  function conPrecio(v){return /\$\s?10,000/.test(String(v||''));}
   document.querySelectorAll('.ttag[data-tipo]').forEach(function(el){
     var v=T[el.getAttribute('data-tipo')]; if(!v)return;
-    el.textContent=String(v).toUpperCase(); el.classList.toggle('inc',esInc(v));
+    el.textContent=String(v); el.classList.add('precio'); el.classList.toggle('inc',conPrecio(v));
   });
-  function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
-  var inc=[],comp=[];
-  Object.keys(NOMBRES).forEach(function(k){(esInc(T[k])?inc:comp).push(NOMBRES[k]);});
+  function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' o '+a[a.length-1];}
+  var tipos=Object.keys(NOMBRES).filter(function(k){return conPrecio(T[k]);}).map(function(k){return NOMBRES[k];});
   var fa=document.getElementById('faq-incluye');
-  if(fa&&(inc.length||comp.length)){
-    fa.textContent=(inc.length?'Los $10,000 incluyen '+lista(inc)+'. ':'')+(comp.length?(comp.length>1?'Son complementos':'Es complemento')+', con su propio costo: '+lista(comp)+'. ':'')+'Pregunta a tu asesor qué incluye tu paquete.';
+  if(fa&&tipos.length){
+    fa.textContent='Tu escuela completa del tipo que elijas: '+lista(tipos)+', con tu marca, tu página y el contenido listo. ¿Quieres combinar varios tipos en la misma escuela? Tu asesor te arma el paquete y te da precio.';
   }
   var cat=document.getElementById('catalogo'); if(!cat)return;
   var tabs=[].slice.call(cat.querySelectorAll('[role="tab"]'));
