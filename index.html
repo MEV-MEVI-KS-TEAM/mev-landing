@@ -36,10 +36,12 @@ gtag('config', 'AW-18326006064', {'linker': {'domains': ['miescuelavirtual.com.m
 <script>
 /* ===== CATÁLOGO: qué tipo de escuela viene incluido en los $10,000 y qué es complemento =====
    Cambia aquí la etiqueta de cada tipo (una línea por tipo). Valores: 'INCLUIDO' o 'COMPLEMENTO'.
-   Se usa en las tarjetas de "¿Qué tipo de escuela quieres tener?" y en la pregunta frecuente
+   Se usa en las tarjetas de "¿Qué tipo de escuela quieres tener?", en las etiquetas de la pestaña
+   "Adultos" del catálogo y en la pregunta frecuente
    "¿Qué incluyen los $10,000 y qué son los complementos?". */
 var TIPOS_INCLUIDOS = {
-  adultos:       'INCLUIDO',     // Educación para adultos (primaria, secundaria y prepa)
+  secprepa:      'INCLUIDO',     // Secundaria y Prepa para adultos
+  primaria:      'COMPLEMENTO',  // Primaria para adultos
   licenciaturas: 'COMPLEMENTO',  // Licenciaturas Ejecutivas
   diplomados:    'COMPLEMENTO',  // Diplomados
   ingreso:       'COMPLEMENTO',  // Cursos de ingreso
@@ -656,7 +658,8 @@ footer strong{color:var(--naranja);font-weight:700}
   <h2>¿Qué Tipo de Escuela <span>Quieres Tener?</span></h2>
   <p class="intro">No solo abres una prepa en línea. Empieza con un tipo y suma otros cuando quieras.</p>
   <div class="tipos-grid">
-    <div class="tipo"><span class="ttag" data-tipo="adultos">INCLUIDO</span><div class="em">🎓</div><h3>Educación para adultos</h3><p>Primaria, Secundaria y Preparatoria en 3, 6 o 9 meses, con opción de certificación.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="secprepa">INCLUIDO</span><div class="em">🎓</div><h3>Secundaria y Prepa para adultos</h3><p>Secundaria y Preparatoria en 3 o 6 meses, con opción de certificación.</p></div>
+    <div class="tipo"><span class="ttag" data-tipo="primaria">COMPLEMENTO</span><div class="em">✏️</div><h3>Primaria para adultos</h3><p>Primaria en 3, 6 o 9 meses para quien no la terminó.</p></div>
     <div class="tipo"><span class="ttag" data-tipo="licenciaturas">COMPLEMENTO</span><div class="em">🏛️</div><h3>Licenciaturas Ejecutivas</h3><p>14 carreras en 6, 12 o 18 meses para adultos que trabajan.</p></div>
     <div class="tipo"><span class="ttag" data-tipo="diplomados">COMPLEMENTO</span><div class="em">📜</div><h3>Diplomados</h3><p>22 diplomados de belleza, salud, negocios, educación y tecnología.</p></div>
     <div class="tipo"><span class="ttag" data-tipo="ingreso">COMPLEMENTO</span><div class="em">📝</div><h3>Cursos de ingreso</h3><p>7 cursos para pasar el examen: EXANI-II, UNAM, IPN, PAA, prepa y más.</p></div>
@@ -860,11 +863,11 @@ footer strong{color:var(--naranja);font-weight:700}
     <p class="cat-meta">Primaria, Secundaria y Preparatoria</p>
     <div class="cat-cols">
       <div class="cat-box">
-        <h4>Primaria</h4>
+        <h4>Primaria <span class="ttag" data-tipo="primaria">COMPLEMENTO</span></h4>
         <div class="sm">18 materias · 3, 6 o 9 meses</div>
       </div>
       <div class="cat-box">
-        <h4>Secundaria</h4>
+        <h4>Secundaria <span class="ttag" data-tipo="secprepa">INCLUIDO</span></h4>
         <div class="sm">12 materias</div>
         <ul>
           <li>Matemáticas I-III</li>
@@ -876,7 +879,7 @@ footer strong{color:var(--naranja);font-weight:700}
         </ul>
       </div>
       <div class="cat-box">
-        <h4>Preparatoria</h4>
+        <h4>Preparatoria <span class="ttag" data-tipo="secprepa">INCLUIDO</span></h4>
         <div class="sm">12 materias</div>
         <ul>
           <li>Conocimiento matemático I-II</li>
@@ -983,7 +986,7 @@ footer strong{color:var(--naranja);font-weight:700}
       <div class="cat-box"><h4>Computación básica y Word con IA</h4><div class="sm">15+ años · 20 lecciones</div></div>
       <div class="cat-box"><h4>IA para el trabajo y los negocios con ChatGPT</h4><div class="sm">18+ años · 20 lecciones</div></div>
       <div class="cat-box"><h4>Programación para niños con Scratch</h4><div class="sm">7 a 10 años · 20 lecciones</div></div>
-      <div class="cat-box"><h4>Crea tus videojuegos con Roblox Studio <span class="ttag prox">Próximamente</span></h4><div class="sm">8 a 13 años</div></div>
+      <div class="cat-box"><h4>Crea tus videojuegos con Roblox Studio</h4><div class="sm">8 a 13 años · 20 lecciones</div></div>
     </div>
     <p class="cat-sub">En preparación</p>
     <div class="cat-chips">
@@ -1211,7 +1214,7 @@ footer strong{color:var(--naranja);font-weight:700}
   <div class="pg">
     <div class="pc"><div class="em">👨‍💼</div><h4>Emprendedor Primerizo</h4><p>Tienes capital para invertir y buscas el negocio más seguro y rentable para empezar.</p></div>
     <div class="pc"><div class="em">🏠</div><h4>Mamá en Casa</h4><p>Quieres generar ingresos reales sin salir de casa y con un negocio que perdure.</p></div>
-    <div class="pc"><div class="em">👨‍⚕️</div><h4>Profesionista</h4><p>Enfermera, podólogo, maestro. Monetiza tu conocimiento enseñando a cientos de alumnos.</p></div>
+    <div class="pc"><div class="em">👨‍⚕️</div><h4>Profesionista</h4><p>Enfermera, contador, abogado. Arma una escuela con los diplomados y cursos de tu área: el contenido ya viene listo, tú le das tu nombre y tu prestigio.</p></div>
     <div class="pc"><div class="em">🌎</div><h4>Familia con Dólares</h4><p>$10,000 pesos son menos de $500 dólares. Invierte en tu propio negocio educativo en México.</p></div>
     <div class="pc"><div class="em">💼</div><h4>Vendedor Nato</h4><p>Ya tienes red y habilidades. Ahora úsalas para un negocio 100% tuyo y escalable.</p></div>
   </div>
@@ -1340,11 +1343,11 @@ footer strong{color:var(--naranja);font-weight:700}
 <!-- FAQ -->
 <section class="faq reveal">
   <h2>Preguntas Frecuentes</h2>
-  <div class="fi"><div class="fq">¿Qué incluyen los $10,000 y qué son los complementos? <span class="ar">+</span></div><div class="fa" id="faq-incluye">Los $10,000 incluyen: Educación para adultos (primaria, secundaria y prepa). Son complementos, con su propio costo: Licenciaturas Ejecutivas, Diplomados, Cursos de ingreso, Escuela Tecnológica y Escuela de Inglés. Pregunta a tu asesor qué incluye tu paquete.</div></div>
+  <div class="fi"><div class="fq">¿Qué incluyen los $10,000 y qué son los complementos? <span class="ar">+</span></div><div class="fa" id="faq-incluye">Los $10,000 incluyen tu escuela de Secundaria y Preparatoria para adultos. Son complementos, con su propio costo: Primaria, Licenciaturas Ejecutivas, Diplomados, Cursos de ingreso, Escuela Tecnológica y Escuela de Inglés. Pregunta a tu asesor qué incluye tu paquete.</div></div>
   <div class="fi"><div class="fq">¿Necesito experiencia en educación o tecnología? <span class="ar">+</span></div><div class="fa">No. Te entregamos todo configurado y listo. La capacitación incluida te enseña a operar todo sin conocimientos previos.</div></div>
   <div class="fi"><div class="fq">¿Cómo funciona la validez oficial? <span class="ar">+</span></div><div class="fa">Tu escuela opera bajo convenio con Soluciones Académicas, lo que permite acreditar a tus alumnos de forma oficial y legal con validez en México y Estados Unidos. Tus alumnos pueden continuar en cualquier universidad de México o USA — ese es el argumento más poderoso con los padres de familia.</div></div>
   <div class="fi"><div class="fq">¿Cuánto tiempo tarda en estar lista mi escuela? <span class="ar">+</span></div><div class="fa">En pocas semanas ya puedes estar operando. No hay construcción ni trámites de local. La instalación del sistema es rápida.</div></div>
-  <div class="fi"><div class="fq">¿Necesito contratar maestros? <span class="ar">+</span></div><div class="fa">Para primaria, secundaria y prepa no — todo el contenido ya está en la plataforma. Solo para los cursos de enfermería, podología e inglés necesitarías un maestro para clases en vivo por Zoom.</div></div>
+  <div class="fi"><div class="fq">¿Necesito contratar maestros? <span class="ar">+</span></div><div class="fa">No, para ningún programa. No das clases: el contenido ya viene listo en la plataforma (lecciones, videos, actividades y exámenes) y tú administras. Esto aplica también a la escuela de inglés: no necesitas hablar inglés.</div></div>
   <div class="fi"><div class="fq">¿Los alumnos pueden estar en cualquier estado de México? <span class="ar">+</span></div><div class="fa">Sí. Esa es una de las ventajas más poderosas. Puedes captar alumnos de todo el país con publicidad digital, sin limitarte a tu zona geográfica.</div></div>
   <div class="fi"><div class="fq">¿Qué pasa si no sé vender o hacer publicidad? <span class="ar">+</span></div><div class="fa">Tranquilo — te guiamos y te mostramos cómo lo hacemos nosotros. Además tendrás un grupo de WhatsApp directo con todo el equipo para resolver tus dudas y recibir asesoría cuando la necesites. No te dejamos solo.</div></div>
 </section>
@@ -1551,7 +1554,7 @@ if(_nav){const _onScroll=()=>{if(window.scrollY>16)_nav.classList.add('scrolled'
 <script>
 (function(){
   var T=(typeof TIPOS_INCLUIDOS==='object'&&TIPOS_INCLUIDOS)||{};
-  var NOMBRES={adultos:'Educación para adultos (primaria, secundaria y prepa)',licenciaturas:'Licenciaturas Ejecutivas',diplomados:'Diplomados',ingreso:'Cursos de ingreso',tecnologica:'Escuela Tecnológica',ingles:'Escuela de Inglés'};
+  var NOMBRES={secprepa:'tu escuela de Secundaria y Preparatoria para adultos',primaria:'Primaria',licenciaturas:'Licenciaturas Ejecutivas',diplomados:'Diplomados',ingreso:'Cursos de ingreso',tecnologica:'Escuela Tecnológica',ingles:'Escuela de Inglés'};
   function esInc(v){return String(v||'').toUpperCase()==='INCLUIDO';}
   document.querySelectorAll('.ttag[data-tipo]').forEach(function(el){
     var v=T[el.getAttribute('data-tipo')]; if(!v)return;
@@ -1562,7 +1565,7 @@ if(_nav){const _onScroll=()=>{if(window.scrollY>16)_nav.classList.add('scrolled'
   Object.keys(NOMBRES).forEach(function(k){(esInc(T[k])?inc:comp).push(NOMBRES[k]);});
   var fa=document.getElementById('faq-incluye');
   if(fa&&(inc.length||comp.length)){
-    fa.textContent=(inc.length?'Los $10,000 incluyen: '+lista(inc)+'. ':'')+(comp.length?(comp.length>1?'Son complementos':'Es complemento')+', con su propio costo: '+lista(comp)+'. ':'')+'Pregunta a tu asesor qué incluye tu paquete.';
+    fa.textContent=(inc.length?'Los $10,000 incluyen '+lista(inc)+'. ':'')+(comp.length?(comp.length>1?'Son complementos':'Es complemento')+', con su propio costo: '+lista(comp)+'. ':'')+'Pregunta a tu asesor qué incluye tu paquete.';
   }
   var cat=document.getElementById('catalogo'); if(!cat)return;
   var tabs=[].slice.call(cat.querySelectorAll('[role="tab"]'));
