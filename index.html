@@ -210,17 +210,6 @@ td.good{text-align:center;color:#7CFFB2;font-weight:600;font-variant-numeric:tab
 .pc h4{font-size:.95rem;font-weight:700;margin-bottom:8px;color:var(--blanco)}
 .pc p{font-size:.82rem;color:var(--gt2);line-height:1.6}
 
-/* ===== TESTIMONIO ===== */
-.test{padding:90px 5%;max-width:820px;margin:0 auto;text-align:center}
-.tc{position:relative;background:linear-gradient(180deg,var(--negro3),var(--negro2));border:1px solid var(--line-3);border-radius:20px;padding:52px 44px;box-shadow:var(--shadow-lg),0 0 60px rgba(255,107,0,.08)}
-.qm{position:absolute;top:-30px;left:32px;font-family:'Bebas Neue',sans-serif;font-size:8rem;background:linear-gradient(180deg,var(--naranja-soft),var(--naranja));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.45;line-height:1;letter-spacing:-.05em}
-.tt{font-size:clamp(.95rem,2.3vw,1.18rem);line-height:1.85;color:var(--txt-1);margin-bottom:30px;font-style:italic;position:relative;z-index:1;text-wrap:pretty}
-.ta{display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:1}
-.av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--naranja-soft),var(--naranja));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--negro);flex-shrink:0;box-shadow:0 6px 16px -4px var(--naranja-glow)}
-.ai{text-align:left}
-.ai strong{display:block;font-weight:700;color:var(--blanco)}
-.ai span{font-size:.82rem;color:var(--naranja)}
-
 /* ===== PRECIO ===== */
 .precio{padding:90px 5%;text-align:center;background:linear-gradient(180deg,var(--negro) 0%,var(--negro2) 100%);position:relative;overflow:hidden}
 .precio::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(255,107,0,.10),transparent 65%);filter:blur(60px);pointer-events:none}
@@ -331,9 +320,6 @@ footer strong{color:var(--naranja);font-weight:700}
   td,th{padding:11px 8px}
   .pq{padding:64px 4%}
   .pg{grid-template-columns:1fr 1fr;gap:12px}
-  .test{padding:64px 4%}
-  .tc{padding:36px 22px}
-  .qm{font-size:6rem;top:-20px;left:18px}
   .precio{padding:64px 4%}
   .precio-card{padding:36px 22px}
   .pn{font-size:4rem}
@@ -368,7 +354,7 @@ footer strong{color:var(--naranja);font-weight:700}
   .pay-deposit-amt{font-size:2.95rem}
   .pay-deposit-amt span{font-size:1.3rem}
   .ctaf h2{font-size:2rem}
-  .precio-card,.tc,.cb{padding:28px 18px}
+  .precio-card,.cb{padding:28px 18px}
 }
 
 @media(max-width:768px){
@@ -412,17 +398,6 @@ footer strong{color:var(--naranja);font-weight:700}
 .reveal.visible .device-load{transform:scaleX(1)}
 .video-screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .video-screen iframe{display:block;width:100%;height:100%;border:0}
-
-/* ---------- TESTIMONIO principal ---------- */
-.tc{border-color:rgba(255,107,0,.20);background:linear-gradient(180deg,rgba(32,25,19,.92),rgba(16,16,16,.96));box-shadow:0 44px 100px -34px rgba(0,0,0,.9),0 0 90px rgba(255,107,0,.07),inset 0 1px 0 rgba(255,255,255,.05)}
-.tc::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,107,0,.45),transparent 38%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.qm{opacity:.55;filter:drop-shadow(0 4px 16px rgba(255,107,0,.25))}
-.av{box-shadow:0 8px 24px -6px var(--naranja-glow),0 0 0 4px rgba(255,107,0,.08)}
-@media(min-width:769px){
-  .qm{font-size:9rem;top:-36px}
-  .av{width:60px;height:60px}
-  .tc{border-radius:24px}
-}
 
 /* ---------- PRUEBA SOCIAL · tarjetas de escuelas reales ---------- */
 .tcard{box-shadow:0 24px 60px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.04);transition:transform .35s var(--ease-out),border-color .35s var(--ease-out),box-shadow .35s var(--ease-out)}
@@ -567,6 +542,66 @@ footer strong{color:var(--naranja);font-weight:700}
     
     <div class="stat"><div class="n2">$10K</div><div class="l">Inversión total</div></div>
     <div class="stat"><div class="n2">MX+USA</div><div class="l">Validez oficial</div></div>
+  </div>
+</section>
+
+
+<!-- LO QUE DICEN NUESTROS CLIENTES -->
+<style>
+.rs{padding:90px 5%;background:var(--negro2);position:relative;overflow:hidden;border-top:1px solid var(--line-1)}
+.rs::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:760px;max-width:100%;height:320px;background:radial-gradient(ellipse,rgba(255,107,0,.07),transparent 70%);filter:blur(50px);pointer-events:none}
+.rs-in{max-width:1100px;margin:0 auto;position:relative}
+.rs-h{text-align:center;margin-bottom:40px}
+.rs-h h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;margin-bottom:10px;text-wrap:balance}
+.rs-h p{color:var(--gt2);font-size:.98rem}
+.rs-car{--rs-h:300px;--rs-w:84vw;display:flex;align-items:center;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 4px;padding:6px 4px 30px;margin-bottom:34px;scrollbar-width:thin;scrollbar-color:var(--line-4) transparent;-webkit-overflow-scrolling:touch}
+.rs-car::-webkit-scrollbar{height:6px}
+.rs-car::-webkit-scrollbar-thumb{background:var(--line-4);border-radius:6px}
+.rs-car:focus-visible{outline:2px solid var(--naranja);outline-offset:4px;border-radius:12px}
+.rs-shot{flex:0 0 auto;scroll-snap-align:start;margin:0}
+.rs-shot img{width:min(var(--rs-w),calc(var(--rs-h) * var(--r)));height:auto;border-radius:16px;border:1px solid var(--line-2);box-shadow:var(--shadow-lg),0 0 40px rgba(255,107,0,.06);background:var(--negro3)}
+@media(min-width:769px){.rs-car{--rs-h:340px;--rs-w:560px;gap:22px}}
+.rs-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:600px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.rs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rs-q{position:relative;margin:0;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--negro3),var(--negro2));border:1px solid var(--line-1);border-radius:14px;padding:22px 22px 20px;text-align:left;box-shadow:var(--shadow-sm);transition:transform .35s var(--ease-out),border-color .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.rs-q:hover{border-color:var(--line-3);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.rs-q::before{content:'\201C';font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;height:20px;color:var(--naranja);opacity:.7}
+.rs-q blockquote{margin:0;flex:1}
+.rs-q blockquote p{font-size:.95rem;line-height:1.7;color:var(--txt-1);text-wrap:pretty;overflow-wrap:anywhere}
+.rs-q figcaption{font-size:.82rem;font-weight:700;color:var(--naranja);padding-top:14px;border-top:1px solid var(--line-1)}
+.rs-nota{text-align:center;color:var(--gt);font-size:.78rem;margin:22px auto 0;max-width:560px}
+.rs-cta{text-align:center;margin-top:34px}
+@media(max-width:768px){.rs{padding:64px 4%}.rs-h{margin-bottom:30px}}
+</style>
+<section class="rs reveal" id="resenas" aria-labelledby="rs-titulo">
+  <div class="rs-in">
+    <div class="rs-h">
+      <div class="sl">Clientes reales</div>
+      <h2 id="rs-titulo">Lo que dicen nuestros clientes</h2>
+      <p>Ellos ya tienen su escuela en línea.</p>
+    </div>
+
+    <div class="rs-car" role="region" aria-label="Capturas de comentarios de clientes por WhatsApp" tabindex="0">
+      <figure class="rs-shot" style="--r:1.6065"><img src="/img/resenas/captura_aristeo.webp" width="739" height="460" loading="lazy" decoding="async" alt="Captura de WhatsApp: un cliente de MEV se dice gratamente sorprendido por el profesionalismo del equipo y califica su plataforma y su sitio web como excelentes"></figure>
+      <figure class="rs-shot" style="--r:0.8014"><img src="/img/resenas/captura_kary.webp" width="589" height="735" loading="lazy" decoding="async" alt="Captura de WhatsApp: clientes de MEV agradecen que gracias al acompañamiento paso a paso ahora tienen una escuela"></figure>
+      <figure class="rs-shot" style="--r:2.3136"><img src="/img/resenas/captura_jahir.webp" width="900" height="389" loading="lazy" decoding="async" alt="Captura de WhatsApp: un cliente cuenta que recomendó a MEV por ser una empresa seria y que pasará la voz con sus colegas de escuelas"></figure>
+    </div>
+
+    <div class="rs-grid">
+      <figure class="rs-q"><blockquote><p>Estamos muy contentos con nuestra MEV, la verdad si nos gustó mucho. Queremos felicitarlos, gran equipo de trabajo.</p></blockquote><figcaption>— Clientes MEV</figcaption></figure>
+      <figure class="rs-q"><blockquote><p>Aunque soy maestra de matemáticas, ya me jubile y debo entender mucho sobre tecnología. Yo he hecho muchos cursos virtuales Pero nunca imaginé estar del otro lado</p></blockquote><figcaption>— Clienta MEV · Prepa y Secundaria</figcaption></figure>
+      <figure class="rs-q"><blockquote><p>Estoy muy satisfecho con su producto y servicio</p></blockquote><figcaption>— Cliente MEV</figcaption></figure>
+      <figure class="rs-q"><blockquote><p>Gracias, hasta ahora muy satisfecho con haber elegido formar parte del grupo</p></blockquote><figcaption>— Cliente MEV · Prepa y Secundaria</figcaption></figure>
+      <figure class="rs-q"><blockquote><p>QUE PADREEEEEEEEEE, ESTOY CHECANDO LA PLATAFORMA Y ESTA DIVERTIDA</p></blockquote><figcaption>— Clienta MEVI · Inglés</figcaption></figure>
+      <figure class="rs-q"><blockquote><p>El sitio quedó extraordinariamente hermoso 👏🏼👏🏼👏🏼 muchas muchas gracias 😊 FELICITACIONES‼️</p></blockquote><figcaption>— Cliente MEV</figcaption></figure>
+    </div>
+
+    <p class="rs-nota">Comentarios reales de clientes por WhatsApp. Nombres ocultos por privacidad.</p>
+
+    <div class="rs-cta">
+      <a class="btn-p" onclick="trackCal(event)" href="/agendar">📅 Agendar videollamada gratis</a>
+    </div>
   </div>
 </section>
 
@@ -1226,19 +1261,6 @@ footer strong{color:var(--naranja);font-weight:700}
     <div class="pc"><div class="em">🏢</div><h4>Centro de capacitación empresarial</h4><p>Centro de capacitación empresarial en línea: ventas, atención a clientes, coaching y asesoría inmobiliaria para negocios de tu ciudad.</p></div>
     <div class="pc"><div class="em">☀️</div><h4>Cursos de verano</h4><p>Cursos de verano de Scratch y Roblox para niños, y Excel e IA para adultos que trabajan.</p></div>
     <div class="pc"><div class="em">📅</div><h4>Temporada de exámenes</h4><p>Abre inscripciones de tu curso de ingreso 2 a 3 meses antes de la convocatoria de la universidad de tu ciudad.</p></div>
-  </div>
-</section>
-
-<!-- TESTIMONIO -->
-<section class="test reveal">
-  <div class="sl">Prueba Real</div>
-  <div class="tc">
-    <div class="qm">"</div>
-    <p class="tt">Llevo 18 años en el negocio educativo y decidí llevar mi escuela al mundo virtual. Hoy tengo más de 100 alumnos activos todos los meses, con costos de operación mínimos comparado con cualquier plantel físico. El modelo virtual es el futuro de la educación en México — y yo lo vivo todos los días.</p>
-    <div class="ta">
-      <div class="av">F</div>
-      <div class="ai"><strong>Fundador, Mi Escuela Virtual</strong><span>18 años en educación virtual · +100 alumnos activos</span></div>
-    </div>
   </div>
 </section>
 
