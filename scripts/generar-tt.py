@@ -54,7 +54,13 @@ def build_index():
     s = sub1(s, '<meta charset="UTF-8">\n', '<meta charset="UTF-8">\n<meta name="robots" content="noindex">\n' + TIKTOK_HEAD)
     # Botones de agendar -> /tt/agendar (funcionan aunque falle el JS)
     s = sub1(s, 'href="/agendar?utm_source=mev&amp;utm_content=cursos-ingreso"', 'href="/tt/agendar"')
-    s = sub1(s, 'href="/agendar"', 'href="/tt/agendar"', count=2)
+    s = sub1(s, 'href="/agendar?utm_source=mev&amp;utm_content=misiones"', 'href="/tt/agendar"')
+    n_agendar = s.count('href="/agendar"')
+    if n_agendar < 2:
+        sys.exit("esperaba al menos 2 botones hacia /agendar")
+    s = s.replace('href="/agendar"', 'href="/tt/agendar"')
+    # Aviso a Google de las misiones de muestra: fuera de /tt
+    s = sub1(s, r"      if\(typeof gtag==='function'\)\{try\{gtag\('event','mision_muestra'[^\n]*\n", "", regex=True)
     # Handlers de clic: ClickButton de TikTok en lugar de fbq/gtag
     old_handlers = re.search(r"<script>\nfunction trackCal\(e\) \{.*?</script>\n", s, re.S)
     if not old_handlers:
@@ -121,8 +127,13 @@ def build_agendar():
 
 
 if __name__ == "__main__":
-    idx, ag = build_index(), build_agendar()
-    (REPO / "tt" / "agendar").mkdir(parents=True, exist_ok=True)
+    # /tt/agendar solo se regenera si se pide (--agendar): agendar/index.html cambió después de la última
+    # copia y sus patrones hay que revisarlos antes. /tt sale siempre.
+    idx = build_index()
     (REPO / "tt" / "index.html").write_bytes(idx.encode("utf-8"))
-    (REPO / "tt" / "agendar" / "index.html").write_bytes(ag.encode("utf-8"))
-    print("OK tt/index.html", len(idx), "| tt/agendar/index.html", len(ag))
+    print("OK tt/index.html", len(idx))
+    if "--agendar" in sys.argv:
+        ag = build_agendar()
+        (REPO / "tt" / "agendar").mkdir(parents=True, exist_ok=True)
+        (REPO / "tt" / "agendar" / "index.html").write_bytes(ag.encode("utf-8"))
+        print("OK tt/agendar/index.html", len(ag))
