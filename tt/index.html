@@ -84,7 +84,7 @@ nav .btn-p{min-height:44px;padding:10px 20px;font-size:.92rem;border-radius:10px
 
 /* Tiras que se deslizan en celular */
 .tira{display:grid;gap:20px}
-.escuelas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.escuelas{grid-template-columns:repeat(3,minmax(0,1fr))}
 .escuela{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--negro3);border:1px solid var(--line-1);transition:border-color .2s,transform .25s var(--ease-out)}
 .escuela:hover{border-color:var(--line-4);transform:translateY(-3px)}
 .escuela img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center top}
@@ -160,6 +160,26 @@ nav .btn-p{min-height:44px;padding:10px 20px;font-size:.92rem;border-radius:10px
 .inc .g{grid-column:span 3;background:#231307;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 32px;align-items:center}
 .inc .g h3{font-size:1.28rem;margin:0}
 .inc .g p{color:var(--txt-1)}
+
+/* RVOE, CCT y Acuerdo 286 */
+.rv{background:#231307}
+.rv-t{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:44px}
+.rv-t h2{font-size:clamp(2.7rem,6.2vw,5rem);line-height:.96}
+.rv-t h2 .n{display:block}
+.rv-t p{color:var(--txt-1);font-size:1.14rem;text-wrap:pretty}
+.rv-p{list-style:none;counter-reset:rv;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rv-p li{counter-increment:rv;background:var(--naranja);color:#0E0E0E;border-radius:16px;padding:20px 22px 22px}
+.rv-p li::before{content:counter(rv);display:block;font-family:'Bebas Neue',sans-serif;font-size:2.9rem;line-height:1}
+.rv h3{font-size:1.18rem;font-weight:700;line-height:1.3}
+.rv-p p{font-weight:500;line-height:1.45;margin-top:4px}
+.rv-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 30px;margin:34px 0}
+.rv-n>div{border-top:1px solid var(--line-4);padding-top:14px}
+.rv-n p,.rv dd{color:var(--txt-1);font-size:.98rem;margin-top:4px}
+.rv-q{background:var(--negro);border-radius:18px;padding:28px 30px 30px}
+.rv dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 30px;margin-top:16px}
+.rv dd{margin-left:0}
+.rv dt{font-weight:700;color:var(--naranja-soft)}
+.fi p a{color:var(--naranja-soft);text-underline-offset:3px}
 
 /* Comparación */
 table{width:100%;border-collapse:collapse;font-size:1rem}
@@ -286,7 +306,8 @@ footer strong{color:var(--txt-1)}
   .hero .btn-p{width:100%;font-size:1.12rem;min-height:60px}
   .hero .bajo{text-align:center}
   .datos{margin-top:30px;padding-top:20px;gap:12px}
-  .datos b{font-size:1.75rem}
+  .datos{grid-template-columns:1fr min-content 1fr}
+  .datos b{font-size:clamp(1.45rem,7.2vw,1.75rem);white-space:nowrap}
   .datos span{font-size:.82rem}
   .cta-fila .btn-p{width:100%}
   .cta-fila small{width:100%;text-align:center}
@@ -306,6 +327,14 @@ footer strong{color:var(--txt-1)}
   .nuevo h3{margin:4px 0 9px;font-size:1.95rem}
   .inc .g{grid-column:auto;grid-template-columns:minmax(0,1fr)}
   .inc>div{padding:20px}
+  .rv-t,.rv-p,.rv-n,.rv dl{grid-template-columns:minmax(0,1fr)}
+  .rv-t{margin-bottom:28px;gap:14px}
+  .rv-p{gap:10px}
+  .rv-p li{padding:16px 18px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px}
+  .rv-p li::before{grid-row:1/3;font-size:2.5rem}
+  .rv-n{margin:28px 0}
+  .rv-q{padding:22px 20px}
+  .rv dl{gap:14px}
   table{font-size:.92rem}
   th,td{padding:12px 9px}
   thead th{font-size:.9rem}
@@ -360,7 +389,7 @@ footer strong{color:var(--txt-1)}
   </div>
   <div class="datos">
     <div><b>18 años</b><span>de experiencia en educación</span></div>
-    <div><b>MX + USA</b><span>Validez oficial en los dos países</span></div>
+    <div><b>Acuerdo 286</b><span>la vía para acreditar prepa y licenciatura</span></div>
     <div><b>11 áreas</b><span>para elegir qué vende tu escuela</span></div>
   </div>
 </section>
@@ -373,7 +402,6 @@ footer strong{color:var(--txt-1)}
       <p>Son escuelas reales que ya están operando con la misma plataforma que tú tendrías. Entra a sus páginas y compruébalo.</p>
     </div>
     <div class="tira car escuelas">
-      <a class="escuela" href="https://www.edvexacademy.online/" target="_blank" rel="noopener"><img src="/img/escuelas/edvex.webp" width="800" height="363" loading="lazy" decoding="async" alt="Página de EDVEX Academy"><div><strong>EDVEX Academy</strong><span>edvexacademy.online ↗</span></div></a>
       <a class="escuela" href="https://institutoraices.online" target="_blank" rel="noopener"><img src="/img/escuelas/raices.webp" width="800" height="363" loading="lazy" decoding="async" alt="Página de Instituto Raíces Sin Fronteras"><div><strong>Instituto Raíces</strong><span>institutoraices.online ↗</span></div></a>
       <a class="escuela" href="https://www.novahuman-institute.online" target="_blank" rel="noopener"><img src="/img/escuelas/novahuman.webp" width="800" height="363" loading="lazy" decoding="async" alt="Página de Nova Human Institute"><div><strong>Nova Human Institute</strong><span>novahuman-institute.online ↗</span></div></a>
       <a class="escuela" href="https://learneasy-idiomas.online" target="_blank" rel="noopener"><img src="/img/escuelas/learneasy.webp" width="800" height="363" loading="lazy" decoding="async" alt="Página de LearnEasy Centro de Idiomas"><div><strong>LearnEasy Centro de Idiomas</strong><span>learneasy-idiomas.online ↗</span></div></a>
@@ -439,18 +467,21 @@ footer strong{color:var(--txt-1)}
       <p>Tu alumno crea y publica la página de su negocio, con catálogo, pedidos por WhatsApp y formulario. También hace una app sencilla que instala en su celular. Lo estamos terminando: se suma al área en cuanto esté listo.</p>
     </div>
     <div class="areas">
-      <details class="area"><summary><h3>Secundaria y Prepa para adultos</h3><span class="pr">$10,000</span><span class="de">En 3 o 6 meses, con opción de certificación.</span><i class="mas"></i></summary><div class="cu">
+      <details class="area"><summary><h3>Secundaria y Prepa para adultos</h3><span class="pr">$10,000</span><span class="de">En 3 o 6 meses. Prepara a tus alumnos para acreditar por Acuerdo 286.</span><i class="mas"></i></summary><div class="cu">
         <h4>Secundaria, 12 materias</h4><ul><li>Matemáticas I-III</li><li>Español I-III</li><li>Ciencias Naturales I-II</li><li>Ciencias Sociales I-II</li><li>Inglés Básico</li><li>Tecnología y Vida Digital</li></ul>
         <h4>Preparatoria, 12 materias</h4><ul><li>Conocimiento matemático I-II</li><li>Lengua y comunicación I</li><li>Comprensión lectora I</li><li>Inglés 1-2</li><li>Comunicación digital</li><li>Pensamiento digital y programación básica</li><li>Historia e identidad universitaria</li><li>Sexualidad y género</li><li>Estilo de vida saludable</li><li>Tutoría de ingreso I</li></ul>
         <p class="su">Precio sugerido a tu alumno: $6,599 por el programa de 6 meses.</p>
-        <p class="av">La certificación se tramita aparte con la casa certificadora y tiene su propio costo. La constancia de la plataforma es de avance.</p></div></details>
+        <p class="av">Tu escuela prepara al alumno. El certificado lo emite la SEP a quien aprueba su evaluación por Acuerdo 286 con una institución autorizada, con su propio costo. La constancia de la plataforma es de avance.</p></div></details>
       <details class="area"><summary><h3>Primaria para adultos</h3><span class="pr">$10,000</span><span class="de">En 3, 6 o 9 meses para quien no la terminó.</span><i class="mas"></i></summary><div class="cu">
         <p>18 materias.</p><p class="su">Precio sugerido a tu alumno: $6,899 por el programa de 9 meses.</p>
-        <p class="av">La certificación se tramita aparte con la casa certificadora y tiene su propio costo. La constancia de la plataforma es de avance.</p></div></details>
+        <p class="av">El Acuerdo 286 no incluye primaria: el certificado de primaria para adultos se obtiene con el examen del INEA. La constancia de la plataforma es de avance.</p></div></details>
       <details class="area"><summary><h3>Licenciaturas Ejecutivas</h3><span class="pr">$10,000</span><span class="de">14 carreras en 6, 12 o 18 meses para adultos que trabajan.</span><i class="mas"></i></summary><div class="cu">
         <ul><li>Administración</li><li>Ciencias Políticas y Administración Pública</li><li>Contaduría</li><li>Criminología y Criminalística</li><li>Derecho</li><li>Diseño Gráfico</li><li>Ingeniería Industrial</li><li>Ingeniería en Sistemas Computacionales</li><li>Mercadotecnia</li><li>Pedagogía</li><li>Psicología</li><li>Psicopedagogía</li><li>Relaciones Internacionales</li><li>TSU en Enfermería</li></ul>
         <p class="su">Precio sugerido a tu alumno: $18,900 por el programa de 12 meses.</p>
-        <p class="av">32 materias por carrera (24 en el TSU). La titulación se tramita aparte con su propio costo.</p></div></details>
+        <p style="margin-top:12px">32 materias por carrera (24 en el TSU).</p>
+        <h4>Con vía a título por Acuerdo 286</h4><p>Administración, Ciencias Políticas y Administración Pública, Diseño Gráfico, Mercadotecnia y Pedagogía. En Contaduría, Derecho, Ingeniería Industrial e Ingeniería en Sistemas (se evalúa como Ingeniería Computacional), la SEP pide además la mitad de los créditos o la opinión favorable de un colegio de profesionistas.</p>
+        <h4>Sin vía a título por este acuerdo</h4><p>Criminología y Criminalística, Psicología, Psicopedagogía, Relaciones Internacionales y TSU en Enfermería. Tu alumno estudia el programa y recibe su constancia de avance, no un título.</p>
+        <p class="av">Lista de la SEP consultada en diciembre de 2026; puede cambiar. La evaluación y el trámite del título tienen su propio costo.</p></div></details>
       <details class="area"><summary><h3>Escuela de Belleza</h3><span class="pr">$10,000</span><span class="de">8 diplomados de 2 a 4 meses: pestañas, cejas, cosmetología y más.</span><i class="mas"></i></summary><div class="cu">
         <ul><li>Extensiones de Pestañas</li><li>Microblading y Diseño de Cejas</li><li>Micropigmentación Estética Facial</li><li>Cosmetología Facial y Corporal</li><li>Cosmiatría Estética</li><li>Micropunción con Dermapen</li><li>Estética con Aparatología</li><li>Belleza Integral</li></ul>
         <p class="av">La certificación del estándar de competencia la emite el CONOCER a través de un centro evaluador, con su propio proceso y costo.</p></div></details>
@@ -482,7 +513,35 @@ footer strong{color:var(--txt-1)}
         <p class="su">No necesitas hablar inglés ni dar clases: tú solo administras.</p></div></details>
       <div class="area combo"><h3>¿Quieres más de una?</h3><p>Una escuela puede tener varias áreas a la vez. Tu asesor te arma el paquete en la videollamada.</p></div>
     </div>
-    <p class="nota">Próximamente: preparación Ceneval con simulador (Acredita-Bach, EGEL Plus, Acuerdo 286 fase escrita y EXANI-III). En producción, sin fecha comprometida. Cursos de preparación sin relación con el Ceneval ni la SEP; no garantizan aprobar.</p>
+    <p class="nota">Próximamente: preparación con simulador para EGEL Plus y EXANI-III. En producción, sin fecha comprometida. Cursos de preparación sin relación con el Ceneval ni la SEP; no garantizan aprobar.</p>
+  </div>
+</section>
+
+<!-- 5B. RVOE, CCT Y ACUERDO 286 -->
+<section class="s rv" id="rvoe">
+  <div class="w">
+    <div class="rv-t">
+      <h2>¿Necesito RVOE o CCT? <span class="n">Para preparar alumnos, no.</span></h2>
+      <p>Tu escuela prepara a la gente. No emite certificados ni títulos: los emite la SEP a quien aprueba su evaluación por el Acuerdo 286.</p>
+    </div>
+    <ol class="rv-p">
+      <li><h3>Estudia en tu escuela</h3><p>Se prepara en línea, a su ritmo, con lecciones, videos y exámenes.</p></li>
+      <li><h3>Presenta su evaluación</h3><p>La aplica una institución autorizada por la SEP, no tu escuela.</p></li>
+      <li><h3>Tramita su documento</h3><p>Si aprueba, la SEP emite su certificado o su título.</p></li>
+    </ol>
+    <div class="rv-n">
+      <div><h3>Secundaria</h3><p>Evaluación por Acuerdo 286 para obtener su certificado.</p></div>
+      <div><h3>Preparatoria</h3><p>Evaluación por Acuerdo 286 para obtener su certificado de bachillerato.</p></div>
+      <div><h3>Licenciatura</h3><p>Acuerdo 286, por examen o por experiencia laboral, en las carreras de la lista de la SEP. Algunas piden además créditos ya cursados.</p></div>
+    </div>
+    <div class="rv-q">
+      <h3>¿Qué es cada cosa?</h3>
+      <dl>
+        <div><dt>RVOE</dt><dd>El permiso que necesita una escuela para dar estudios oficiales y emitir sus propios certificados.</dd></div>
+        <div><dt>CCT</dt><dd>La clave con la que la SEP identifica a cada escuela registrada en el sistema educativo.</dd></div>
+        <div><dt>Acuerdo 286</dt><dd>La regla de la SEP que permite acreditar lo que ya sabes con una evaluación, aunque lo hayas aprendido por tu cuenta o trabajando.</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -494,7 +553,6 @@ footer strong{color:var(--txt-1)}
       <p>No necesitas experiencia. Tú te enfocas en inscribir y cobrar.</p>
     </div>
     <div class="inc">
-      <div class="g"><h3>Validez oficial en México y Estados Unidos</h3><p>Tu escuela opera bajo convenio con Soluciones Académicas, lo que permite acreditar a tus alumnos de forma oficial y legal con validez en los dos países. Pueden continuar en cualquier universidad de México o USA. La certificación de cada alumno se tramita aparte y tiene su propio costo.</p></div>
       <div><h3>Los cursos ya cargados</h3><p>El contenido completo del área que elijas, listo para inscribir alumnos y cobrar, sin ningún profesor.</p></div>
       <div><h3>Tu panel de control</h3><p>Alumnos, pagos, estados de cuenta, cortes de caja y reportes, desde tu celular.</p></div>
       <div><h3>Tu página web</h3><p>Profesional y lista para recibir alumnos de cualquier estado de México.</p></div>
@@ -519,7 +577,7 @@ footer strong{color:var(--txt-1)}
         <tr><th scope="row">Maestros al mes</th><td>$40,000 o más</td><td class="mv">$0</td></tr>
         <tr><th scope="row">Alumnos</th><td>Los de tu zona, unos 5 km</td><td class="mv">De todo México</td></tr>
         <tr><th scope="row">Para abrir</th><td>3 a 6 meses</td><td class="mv">Semanas</td></tr>
-        <tr><th scope="row">Validez oficial</th><td>Cara y compleja</td><td class="mv">Sí, en México y EE.UU.<small>La certificación de cada alumno tiene su propio costo.</small></td></tr>
+        <tr><th scope="row">Certificado oficial</th><td>Lo emites tú, con permiso de la SEP</td><td class="mv">Lo emite la SEP a quien aprueba<small>Evaluación por Acuerdo 286, con su propio costo.</small></td></tr>
       </tbody>
     </table>
     <div class="cta-fila"><a class="btn-p" onclick="trackCal(event)" href="/tt/agendar">📅 Agendar videollamada gratis</a><small>Apártala con $2,500 cuando te decidas.</small></div>
@@ -728,7 +786,6 @@ footer strong{color:var(--txt-1)}
         <ul class="pi">
           <li>Plataforma con el área que elijas y su contenido cargado</li>
           <li>Panel de alumnos, cobros y reportes</li>
-          <li>Convenio con Soluciones Académicas: validez oficial en México y EE.UU.</li>
           <li>Página web, nombre, logo e imagen de tu escuela</li>
           <li>Sistema de difusión orgánica para tus primeros alumnos</li>
           <li>Capacitación completa y grupo de WhatsApp</li>
@@ -761,7 +818,8 @@ footer strong{color:var(--txt-1)}
     <div class="cab" style="margin-bottom:18px"><h2>Preguntas frecuentes</h2></div>
     <details class="fi"><summary>¿Qué incluyen los $10,000?<i class="mas"></i></summary><p>Tu escuela completa del área que elijas, con tu marca, tu página y el contenido listo: Secundaria y Prepa, Primaria, Licenciaturas, Inglés, Tecnológica, Cursos de ingreso, Belleza, Salud, Administrativa con IA, Seguridad en el trabajo u Oficios. ¿Quieres varias en la misma escuela? Tu asesor te arma el paquete y te da precio.</p></details>
     <details class="fi"><summary>¿Necesito experiencia en educación o tecnología?<i class="mas"></i></summary><p>No. Te entregamos todo configurado y listo. La capacitación incluida te enseña a operar todo sin conocimientos previos.</p></details>
-    <details class="fi"><summary>¿Cómo funciona la validez oficial?<i class="mas"></i></summary><p>Tu escuela opera bajo convenio con Soluciones Académicas, lo que permite acreditar a tus alumnos de forma oficial y legal con validez en México y Estados Unidos. Tus alumnos pueden continuar en cualquier universidad de México o USA. La certificación de cada alumno se tramita aparte con la casa certificadora y tiene su propio costo.</p></details>
+    <details class="fi"><summary>¿Necesito RVOE o CCT?<i class="mas"></i></summary><p>No para preparar alumnos, porque tu escuela no emite certificados ni títulos. <a href="#rvoe">Así funciona</a>. Lo que sí pide la ley es decir en tu publicidad y en tus documentos que tus estudios no tienen RVOE.</p></details>
+    <details class="fi"><summary>¿Mis alumnos reciben un certificado o título oficial?<i class="mas"></i></summary><p>Lo emite la SEP, no tu escuela. Tu alumno se prepara contigo y presenta su evaluación por Acuerdo 286 con una institución autorizada. Si aprueba, tramita su certificado de secundaria o prepa, o su título en las carreras de la lista de la SEP. La evaluación y el trámite tienen su propio costo, y nadie puede garantizar que apruebe. Revisa las carreras y las instituciones autorizadas en <a href="https://dgair.sep.gob.mx/acreditacion" target="_blank" rel="noopener">la página de la SEP</a>.</p></details>
     <details class="fi"><summary>¿Cuánto tarda en estar lista mi escuela?<i class="mas"></i></summary><p>En pocas semanas ya puedes estar operando. No hay construcción ni trámites de local.</p></details>
     <details class="fi"><summary>¿Necesito contratar maestros?<i class="mas"></i></summary><p>No, para ningún programa. El contenido ya viene listo en la plataforma (lecciones, videos, actividades y exámenes) y tú administras. También aplica a la escuela de inglés: no necesitas hablar inglés.</p></details>
     <details class="fi"><summary>¿Los alumnos pueden ser de cualquier estado?<i class="mas"></i></summary><p>Sí. Puedes captar alumnos de todo el país con publicidad digital, sin limitarte a tu ciudad.</p></details>
@@ -795,7 +853,7 @@ footer strong{color:var(--txt-1)}
 
 <footer>
   <span class="logo"><svg viewBox="0 0 214 78" role="img" aria-label="Mi Escuela Virtual"><use href="#logo-mev"/></svg></span>
-  <p>© 2026 <strong>Mi Escuela Virtual</strong> · Todos los derechos reservados · Negocio educativo con validez oficial en México y EE.UU.</p>
+  <p>© 2026 <strong>Mi Escuela Virtual</strong> · Todos los derechos reservados · MEV entrega la plataforma y los cursos; no emite certificados ni títulos oficiales</p>
 </footer>
 
 <script>

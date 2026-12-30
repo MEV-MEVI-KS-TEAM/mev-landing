@@ -93,9 +93,8 @@ def build_agendar():
     s = sub1(s, META_PIXEL.pattern, "", regex=True)
     s = sub1(s, '<meta charset="UTF-8">\n', '<meta charset="UTF-8">\n<meta name="robots" content="noindex">\n' + TIKTOK_HEAD)
     # /tt/agendar es el destino de los anuncios de TikTok: el logo no sale a /tt (trae cifras de recuperación e ingresos
-    # que TikTok rechaza) y el pie no afirma validez oficial MX/EE.UU. mientras MEV no lo sustente por escrito
+    # que TikTok rechaza)
     s = sub1(s, '<a class="nav-logo" href="/">', '<a class="nav-logo" href="/tt/agendar">')
-    s = sub1(s, " · Negocio educativo con validez oficial en México y EE.UU.", "")
     s = sub1(s, "https://cal.com/team/mev-sales-team/mevi-informes", "https://cal.com/team/mev-sales-team/mev-informes-tt")
     s = sub1(s, 'Cal("init", "mevi-informes", {origin:"https://app.cal.com"});', 'Cal("init", "mev-informes-tt", {origin:"https://app.cal.com"});')
     # metadata anuncio/conjunto (Meta) -> metadata utm_*/ttclid (TikTok)
