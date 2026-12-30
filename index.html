@@ -841,15 +841,14 @@ document.querySelectorAll('.vid[data-mp4]').forEach(function(v){
 <script>
 function trackCal(e) {
   e.preventDefault();
-  fbq('track', 'CompleteRegistration');
+  // CompleteRegistration (Meta) ya no sale con el clic: sale en /agendar cuando la cita queda confirmada
   gtag('event', 'conversion', {'send_to': 'AW-18326006064/Vwv4CKTb9tAcELDSwqJE'});
   setTimeout(function(){ window.location.href = '/agendar?utm_source=mev'; }, 300);
 }
 
-// CTA de Cursos de Ingreso — mismos eventos de conversion del sitio, con distintivo de linea de negocio
+// CTA de Cursos de Ingreso — misma conversion de Google, con distintivo de linea de negocio
 function trackCalCursos(e) {
   e.preventDefault();
-  fbq('track', 'CompleteRegistration', {content_category: 'cursos-ingreso'});
   gtag('event', 'conversion', {'send_to': 'AW-18326006064/Vwv4CKTb9tAcELDSwqJE', 'event_label': 'cursos-ingreso'});
   setTimeout(function(){ window.location.href = '/agendar?utm_source=mev&utm_content=cursos-ingreso'; }, 300);
 }
