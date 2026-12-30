@@ -163,6 +163,9 @@ footer strong{color:var(--naranja);font-weight:700}
         window.__mevFbqCount++;
         console.log("[MEV] fbq Schedule -> eventID: " + eventID);
         fbq("track", "Schedule", { content_category: "MEV" }, { eventID: eventID });
+        /* Registro que buscan los anuncios: una vez por cita confirmada, bajo los mismos candados.
+           Meta deduplica por nombre + eventID, asi que no choca con Schedule. */
+        fbq("track", "CompleteRegistration", { content_category: "MEV" }, { eventID: eventID });
       }
     } catch (e) {}
   };
